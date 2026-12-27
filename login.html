@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="Sign in to Amrutham with Google to book rooms and view your reservations.">
+  <title>Customer sign in | Amrutham Restaurant &amp; Luxury Rooms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="3d-site.css">
+  <script src="3d-site.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f1e7;
+      --muted: #aaa397;
+      --paper: #11100e;
+      --panel: #211e18;
+      --gold: #d7ad69;
+      --line: rgba(247, 241, 231, .14);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; display: flex; flex-direction: column; margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font: 1.15rem var(--serif); }
+    .brand-name { font: 500 1rem/1.1 var(--serif); }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted); font: 500 .58rem var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: .78rem; }
+    .nav-links a:hover { color: var(--gold); }
+    main { flex: 1; display: grid; place-items: center; padding: 64px 0; }
+    .account-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(340px, 1fr); align-items: center; gap: 8%; }
+    .account-intro .eyebrow { color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 14px 0 16px; font: 500 clamp(2.8rem, 5vw, 4.5rem)/1.08 var(--serif); letter-spacing: -.025em; }
+    .account-intro p { max-width: 430px; color: var(--muted); font-size: .92rem; line-height: 1.8; }
+    .account-card { padding: clamp(24px, 5vw, 40px); border: 1px solid var(--line); background: var(--panel); box-shadow: 0 24px 70px rgba(0,0,0,.2); }
+    .account-card h2 { margin: 0 0 12px; font: 500 1.7rem var(--serif); }
+    .account-card p { color: var(--muted); font-size: .83rem; line-height: 1.7; }
+    .google-button, .secondary-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid var(--line); background: #f7f1e7; color: #201d18; cursor: pointer; font-size: .76rem; font-weight: 700; }
+    .google-button { width: 100%; margin-top: 12px; }
+    .google-button:hover { background: #fff; }
+    .google-button:disabled, .secondary-button:disabled { cursor: wait; opacity: .6; }
+    .secondary-button { min-height: 40px; background: transparent; color: var(--ink); }
+    .account-hint { margin: 18px 0 0; font-size: .73rem !important; }
+    .account-profile { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 27px; padding-bottom: 19px; border-bottom: 1px solid var(--line); }
+    .account-profile p { margin: 4px 0 0; overflow-wrap: anywhere; }
+    .account-profile strong { font: 500 1rem var(--serif); }
+    .bookings-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .bookings-heading h2 { margin: 0; font-size: 1.35rem; }
+    .booking-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .booking-card { padding: 16px; border: 1px solid var(--line); background: rgba(0,0,0,.12); }
+    .booking-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .booking-card h3 { margin: 0; font: 500 1.05rem var(--serif); }
+    .booking-card p { margin: 7px 0 0; font-size: .76rem; }
+    .booking-status { flex: 0 0 auto; padding: 5px 8px; border: 1px solid var(--line); color: var(--muted); font-size: .63rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .booking-status.confirmed { border-color: rgba(142, 194, 142, .5); color: #a9d8a2; }
+    .booking-status.attention { border-color: rgba(230, 160, 117, .55); color: #f0b18a; }
+    .booking-id { overflow-wrap: anywhere; font-size: .68rem !important; }
+    .state-message { min-height: 1.5em; margin: 14px 0 0; color: var(--gold) !important; font-size: .76rem !important; }
+    .booking-list:empty { display: none; }
+    footer { padding: 21px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .account-layout { grid-template-columns: 1fr; gap: 28px; }
+      main { padding: 42px 0; }
+      .account-intro p { max-width: none; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { gap: 12px; font-size: .7rem; }
+      .nav-links a:first-child { display: none; }
+      .account-profile { align-items: flex-start; flex-direction: column; }
+      .booking-card-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#account-main">Skip to account</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="Amrutham home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Amrutham<small>Restaurant &amp; Luxury Rooms</small></span>
+      </a>
+      <nav class="nav-links" aria-label="Account navigation">
+        <a href="index.html#rooms">Book a room</a>
+        <a href="menu.html">Food menu</a>
+        <a href="index.html#visit">Contact us</a>
+        <a href="tel:+919010067990">Call now</a>
+      </nav>
+    </div>
+  </header>
+  <main id="account-main">
+    <div class="wrap account-layout">
+      <section class="account-intro">
+        <span class="eyebrow">Your Amrutham account</span>
+        <h1>A little more ease for your stay.</h1>
+        <p>Sign in with Google to place food orders, book a room, and keep your room reservation details together.</p>
+      </section>
+      <section class="account-card" aria-label="Customer account">
+        <div id="signed-out-panel">
+          <h2>Welcome to Amrutham</h2>
+          <p>Continue with Google to order food or book a room. If this is your first visit, your customer account will be created automatically.</p>
+          <button class="google-button" id="google-sign-in" type="button">Continue with Google</button>
+          <p class="account-hint">Room bookings appear here. Food orders include your Google email and are sent to the restaurant, but are not saved in this booking history.</p>
+        </div>
+        <div id="signed-in-panel" hidden>
+          <div class="account-profile">
+            <div>
+              <strong id="customer-name"></strong>
+              <p id="customer-email"></p>
+            </div>
+            <button class="secondary-button" id="sign-out" type="button">Sign out</button>
+          </div>
+          <div class="bookings-heading">
+            <h2>Your room bookings</h2>
+            <button class="secondary-button" id="refresh-bookings" type="button">Refresh</button>
+          </div>
+          <ul class="booking-list" id="booking-list" aria-label="Your room bookings"></ul>
+        </div>
+        <p class="state-message" id="account-message" role="status" aria-live="polite">Checking account setup…</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Amrutham Restaurant &amp; Luxury Rooms · Sign in to manage your room reservations.</div>
+  </footer>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-check-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-functions-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    const signedOutPanel = document.querySelector("#signed-out-panel");
+    const signedInPanel = document.querySelector("#signed-in-panel");
+    const signInButton = document.querySelector("#google-sign-in");
+    const signOutButton = document.querySelector("#sign-out");
+    const refreshButton = document.querySelector("#refresh-bookings");
+    const accountMessage = document.querySelector("#account-message");
+    const customerName = document.querySelector("#customer-name");
+    const customerEmail = document.querySelector("#customer-email");
+    const bookingList = document.querySelector("#booking-list");
+    const bookingCurrency = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+    const bookingStatuses = {
+      awaiting_payment: ["Payment pending", "attention"],
+      confirmed: ["Confirmed", "confirmed"],
+      expired: ["Hold expired · not booked", "attention"],
+      payment_creation_failed: ["Payment unavailable · not booked", "attention"],
+      requires_refund: ["Payment needs attention", "attention"]
+    };
+    let auth = null;
+    let appCheckInitialized = false;
+
+    function configuredFirebase() {
+      const config = window.amruthamFirebaseConfig;
+      return !!config
+        && ["apiKey", "authDomain", "projectId", "appId"].every((key) =>
+          typeof config[key] === "string" && config[key] && !config[key].startsWith("YOUR_")
+        );
+    }
+
+    function initializeApp() {
+      const config = window.amruthamFirebaseConfig;
+      if (!firebase.apps.length) {
+        firebase.initializeApp({
+          apiKey: config.apiKey,
+          authDomain: config.authDomain,
+          projectId: config.projectId,
+          appId: config.appId,
+          storageBucket: config.storageBucket,
+          messagingSenderId: config.messagingSenderId,
+          measurementId: config.measurementId
+        });
+      }
+      return firebase.app();
+    }
+
+    function getBookingFunctions() {
+      const config = window.amruthamFirebaseConfig;
+      if (!config.appCheckSiteKey || config.appCheckSiteKey.startsWith("YOUR_")) {
+        throw new Error("Booking history is not ready yet. Add the Firebase App Check site key to firebase-config.js.");
+      }
+      if (!firebase.appCheck || typeof firebase.appCheck.ReCaptchaV3Provider !== "function") {
+        throw new Error("Secure booking history could not load. Check the Firebase App Check setup.");
+      }
+      if (!appCheckInitialized) {
+        firebase.appCheck().activate(
+          new firebase.appCheck.ReCaptchaV3Provider(config.appCheckSiteKey),
+          true
+        );
+        appCheckInitialized = true;
+      }
+      return firebase.app().functions("asia-south1");
+    }
+
+    function formatDate(value) {
+      const [year, month, day] = value.split("-").map(Number);
+      return new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
+      }).format(new Date(Date.UTC(year, month - 1, day)));
+    }
+
+    function appendText(parent, tagName, className, value) {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      element.textContent = value;
+      parent.append(element);
+      return element;
+    }
+
+    function renderBookings(bookings) {
+      bookingList.replaceChildren();
+      if (!bookings.length) {
+        accountMessage.textContent = "No room bookings are linked to this account yet.";
+        return;
+      }
+
+      bookings.forEach((booking) => {
+        const [statusText, statusClass] = bookingStatuses[booking.status] || ["Status update needed", "attention"];
+        const item = document.createElement("li");
+        item.className = "booking-card";
+        const top = document.createElement("div");
+        top.className = "booking-card-top";
+        const details = document.createElement("div");
+        appendText(details, "h3", "", booking.roomName || "Amrutham room");
+        appendText(details, "p", "", `${formatDate(booking.checkIn)} – ${formatDate(booking.checkOut)} · ${booking.guests} guest${booking.guests === 1 ? "" : "s"}`);
+        const status = appendText(top, "span", `booking-status ${statusClass}`, statusText);
+        status.setAttribute("aria-label", `Booking status: ${statusText}`);
+        top.prepend(details);
+        item.append(top);
+        appendText(item, "p", "", bookingCurrency.format((booking.amountPaise || 0) / 100));
+        appendText(item, "p", "booking-id", `Booking ID: ${booking.bookingId}`);
+        bookingList.append(item);
+      });
+      accountMessage.textContent = `Showing your ${bookings.length} most recent booking${bookings.length === 1 ? "" : "s"}.`;
+    }
+
+    async function loadBookings() {
+      bookingList.replaceChildren();
+      accountMessage.textContent = "Loading your bookings…";
+      refreshButton.disabled = true;
+      try {
+        const functions = getBookingFunctions();
+        const { data } = await functions.httpsCallable("listMyRoomBookings")();
+        renderBookings(data.bookings || []);
+      } catch (error) {
+        console.error("Could not load customer bookings.", error);
+        accountMessage.textContent = error.message || "Could not load your bookings. Try refreshing.";
+      } finally {
+        refreshButton.disabled = false;
+      }
+    }
+
+    signInButton.addEventListener("click", async () => {
+      signInButton.disabled = true;
+      accountMessage.textContent = "Opening Google sign-in…";
+      try {
+        await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      } catch (error) {
+        console.error("Google sign-in failed.", error);
+        accountMessage.textContent = error.code === "auth/unauthorized-domain"
+          ? "This website domain must be added to Firebase Authentication's authorized domains."
+          : error.code === "auth/popup-blocked"
+            ? "Allow pop-ups for this site and try again."
+            : error.code === "auth/operation-not-allowed"
+              ? "Enable Google as a sign-in provider in Firebase Authentication."
+              : "Google sign-in did not finish. Please try again.";
+      } finally {
+        signInButton.disabled = false;
+      }
+    });
+
+    signOutButton.addEventListener("click", async () => {
+      signOutButton.disabled = true;
+      try {
+        await auth.signOut();
+      } catch (error) {
+        console.error("Could not sign out.", error);
+        accountMessage.textContent = "Could not sign out. Please try again.";
+      } finally {
+        signOutButton.disabled = false;
+      }
+    });
+
+    refreshButton.addEventListener("click", loadBookings);
+
+    if (!window.firebase || !firebase.auth || !configuredFirebase()) {
+      signInButton.disabled = true;
+      accountMessage.textContent = "Google sign-in is not configured yet. Follow the Firebase setup guide to enable it.";
+    } else {
+      try {
+        auth = initializeApp().auth();
+        accountMessage.textContent = "Sign in with Google to access your room bookings.";
+        auth.onAuthStateChanged((user) => {
+          if (!user) {
+            signedOutPanel.hidden = false;
+            signedInPanel.hidden = true;
+            accountMessage.textContent = "Sign in with Google to access your room bookings.";
+            return;
+          }
+          signedOutPanel.hidden = true;
+          signedInPanel.hidden = false;
+          customerName.textContent = user.displayName || "Amrutham customer";
+          customerEmail.textContent = user.email || "";
+          loadBookings();
+        }, (error) => {
+          console.error("Could not read the customer's sign-in state.", error);
+          accountMessage.textContent = "Could not check your sign-in status. Refresh the page and try again.";
+        });
+      } catch (error) {
+        console.error("Could not initialize Firebase Authentication.", error);
+        signInButton.disabled = true;
+        accountMessage.textContent = "Firebase sign-in could not be initialized. Check the website configuration.";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+:root {
+  --ease-3d: cubic-bezier(.2, .75, .25, 1);
+}
+
+body {
+  background:
+    radial-gradient(circle at 82% 12%, rgba(215, 173, 105, .055), transparent 22rem),
+    radial-gradient(circle at 12% 70%, rgba(215, 173, 105, .035), transparent 28rem),
+    var(--paper);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  pointer-events: none;
+  opacity: .026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 999;
+  left: 16px;
+  top: 12px;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  background: var(--gold);
+  color: #1c1811;
+  font-size: .75rem;
+  font-weight: 800;
+  transform: translateY(-80px);
+  transition: transform .2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header,
+header:not(.site-header) {
+  backdrop-filter: blur(14px);
+}
+
+.brand-mark,
+.brand-mark[aria-hidden="true"] {
+  position: relative;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, .22),
+    inset 0 0 12px rgba(215, 173, 105, .08);
+  transform: translateZ(18px);
+  transition: transform .35s var(--ease-3d), box-shadow .35s ease;
+}
+
+.brand:hover .brand-mark {
+  transform: rotateY(18deg) rotateX(-8deg) translateZ(22px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .32), 0 0 18px rgba(215, 173, 105, .12);
+}
+
+.nav-cta,
+.button,
+.google-button,
+.secondary-button,
+.cart-fab {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+  transform: translateZ(0);
+  transition: transform .25s var(--ease-3d), box-shadow .25s ease, background .25s ease;
+}
+
+.nav-cta:hover,
+.button:hover,
+.google-button:hover,
+.secondary-button:hover,
+.cart-fab:hover {
+  transform: translateY(-3px) translateZ(12px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, .28);
+}
+
+.nav-links a,
+.nav-actions a,
+.footer-links a,
+.back-link {
+  transition: color .2s ease, transform .2s ease;
+}
+
+.nav-links a:not(.nav-cta):hover,
+.nav-actions a:hover,
+.footer-links a:hover,
+.back-link:hover {
+  transform: translateY(-1px);
+}
+
+.dish-grid {
+  perspective: 1200px;
+}
+
+.dish-card {
+  transform-style: preserve-3d;
+  transition: transform .22s var(--ease-3d), filter .22s ease;
+}
+
+.dish-gallery-item {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .16);
+  transform: translateZ(0);
+  transition: transform .28s var(--ease-3d), box-shadow .28s ease;
+}
+
+.dish-card:hover .dish-gallery-item {
+  box-shadow: 0 22px 42px rgba(0, 0, 0, .38);
+}
+
+.dish-preview {
+  perspective: 1400px;
+  box-shadow: 0 35px 100px rgba(0, 0, 0, .55);
+  transform: translateZ(60px);
+}
+
+.preview-image-frame {
+  border: 1px solid rgba(215, 173, 105, .12);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, .45);
+}
+
+.cart-drawer {
+  box-shadow: -24px 0 70px rgba(0, 0, 0, .48);
+}
+
+.cart-drawer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 0, rgba(215, 173, 105, .09), transparent 19rem);
+}
+
+.cart-drawer > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cart-line,
+.order-type,
+.cart-summary,
+.account-card,
+.checkout-card,
+.missing-order,
+.booking-card,
+.map-card,
+.review,
+.intro-aside {
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .12);
+}
+
+.account-card,
+.checkout-card {
+  transform-style: preserve-3d;
+  transition: transform .28s var(--ease-3d), box-shadow .28s ease;
+}
+
+.account-card:hover,
+.checkout-card:hover {
+  box-shadow: 0 28px 68px rgba(0, 0, 0, .28);
+}
+
+.account-layout,
+.checkout-card,
+.map-card {
+  perspective: 1400px;
+}
+
+.account-intro,
+.account-card {
+  animation: settle-in .75s var(--ease-3d) both;
+}
+
+.account-card {
+  animation-delay: .08s;
+}
+
+.booking-card {
+  transition: transform .22s var(--ease-3d), border-color .22s ease, box-shadow .22s ease;
+}
+
+.booking-card:hover {
+  transform: translateY(-4px) translateZ(10px);
+  border-color: rgba(215, 173, 105, .36);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, .24);
+}
+
+.checkout-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.checkout-card::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  right: -210px;
+  top: -220px;
+  border: 1px solid rgba(215, 173, 105, .18);
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(215, 173, 105, .04);
+  transform: rotateX(58deg);
+  pointer-events: none;
+}
+
+.payment-method,
+.pay-destination {
+  background: rgba(17, 16, 14, .42);
+  backdrop-filter: blur(8px);
+}
+
+.map-card {
+  transform-style: preserve-3d;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, .22);
+  transition: transform .25s var(--ease-3d), box-shadow .25s ease;
+}
+
+.map-card:hover {
+  box-shadow: 0 34px 65px rgba(0, 0, 0, .34);
+}
+
+.room-card,
+.experience-card,
+.dish-card,
+.booking-card,
+.account-card,
+.checkout-card,
+.map-card {
+  will-change: transform;
+}
+
+.dish-card,
+.booking-card,
+.account-card,
+.checkout-card,
+.map-card {
+  touch-action: pan-y;
+}
+
+.dish-gallery-item:focus-visible,
+.room-card:focus-within,
+.booking-card:focus-within,
+.account-card:focus-within,
+.checkout-card:focus-within,
+.map-card:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.reveal-3d {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s var(--ease-3d);
+}
+
+.reveal-3d.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes settle-in {
+  from { opacity: 0; transform: translateY(20px) rotateX(4deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-3d,
+  .account-intro,
+  .account-card {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .room-card,
+  .experience-card,
+  .dish-card,
+  .booking-card,
+  .account-card,
+  .checkout-card,
+  .map-card {
+    transition-duration: .01ms;
+  }
+}

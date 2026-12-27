@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="Review your Amrutham order, pay by UPI, or choose cash on delivery for delivery orders.">
+  <title>Payment | Amrutham Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="3d-site.css">
+  <script src="3d-site.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f1e7;
+      --muted: #aaa397;
+      --paper: #11100e;
+      --panel: #211e18;
+      --gold: #d7ad69;
+      --line: rgba(247, 241, 231, .14);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(760px, calc(100% - 32px)); margin: 0 auto; }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .nav-actions { display: flex; align-items: center; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font: 1.15rem var(--serif); }
+    .brand-name { font: 500 1rem/1.1 var(--serif); }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted); font: 500 .58rem var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .back-link { color: var(--muted); font-size: .78rem; }
+    .back-link:hover { color: var(--gold); }
+    main { padding: 48px 0 72px; }
+    .eyebrow { color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 10px 0 8px; font: 500 clamp(2.2rem, 6vw, 3.5rem)/1.08 var(--serif); }
+    .intro, .payment-note, .copy-status, .missing-order { color: var(--muted); font-size: .86rem; line-height: 1.7; }
+    .checkout-card { margin-top: 28px; padding: clamp(20px, 5vw, 34px); border: 1px solid var(--line); background: var(--panel); }
+    .order-meta { display: flex; justify-content: space-between; gap: 15px; padding-bottom: 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .order-meta strong { color: var(--ink); text-align: right; }
+    .customer { margin: 17px 0; color: var(--muted); font-size: .82rem; line-height: 1.7; overflow-wrap: anywhere; }
+    .order-items { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+    .order-items li { display: flex; justify-content: space-between; gap: 16px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    .order-items li strong { color: var(--ink); font-weight: 600; text-align: right; white-space: nowrap; }
+    .order-fee { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; color: var(--muted); font-size: .82rem; }
+    .order-total { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-weight: 700; }
+    .order-total strong { color: var(--gold); font-size: 1.15rem; }
+    .payment-method { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 20px 0 16px; padding: 14px; border: 1px solid var(--line); }
+    .payment-method legend { padding: 0 5px; color: var(--muted); font-size: .72rem; }
+    .payment-method label { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: .8rem; }
+    .payment-method input { accent-color: var(--gold); }
+    .pay-destination { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 16px; padding: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.14); }
+    .pay-destination span { display: block; color: var(--muted); font-size: .7rem; }
+    .pay-destination strong { display: block; margin-top: 4px; font-size: .95rem; }
+    .copy-button { min-height: 38px; padding: 0 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: .72rem; }
+    .button { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 0 16px; border: 0; background: var(--gold); color: #1c1811; cursor: pointer; font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-align: center; text-transform: uppercase; }
+    .button:hover { background: #e7c58c; }
+    .button.secondary { border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .payment-note { margin: 16px 0 0; font-size: .76rem; }
+    .copy-status { min-height: 1.2em; margin: 8px 0 0; font-size: .72rem; }
+    .missing-order { margin-top: 26px; padding: 22px; border: 1px solid var(--line); background: var(--panel); }
+    footer { padding: 20px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .72rem; line-height: 1.6; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 520px) {
+      .nav { min-height: 68px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .back-link { font-size: .7rem; }
+      .nav-actions { gap: 12px; }
+      main { padding-top: 34px; }
+      .pay-destination { align-items: flex-start; }
+      .order-items li { font-size: .76rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#checkout-main">Skip to checkout</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="Amrutham home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Amrutham<small>Restaurant &amp; Luxury Rooms</small></span>
+      </a>
+      <div class="nav-actions">
+        <a class="back-link" href="index.html#visit">Contact us</a>
+        <a class="back-link" href="tel:+919010067990">Call now</a>
+        <a class="back-link" href="login.html">Customer sign in</a>
+        <a class="back-link" href="menu.html">← Back to menu</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="checkout-main">
+    <span class="eyebrow">Order checkout</span>
+    <h1>Complete your payment.</h1>
+    <p class="intro">Review your order, choose how to pay, and send the order details to the restaurant.</p>
+    <section class="checkout-card" id="checkout-card" hidden aria-labelledby="order-heading">
+      <h2 id="order-heading" class="eyebrow">Order summary</h2>
+      <div class="order-meta"><span>Order reference</span><strong id="order-id"></strong></div>
+      <p class="customer" id="customer-details"></p>
+      <p class="customer" id="delivery-details" hidden></p>
+      <ul class="order-items" id="order-items"></ul>
+      <div class="order-fee" id="delivery-fee-row" hidden><span>Delivery fee</span><strong id="delivery-fee"></strong></div>
+      <div class="order-total"><span>Total to pay</span><strong id="order-total"></strong></div>
+      <fieldset class="payment-method" id="delivery-payment-method" hidden>
+        <legend>Payment method</legend>
+        <label><input type="radio" name="delivery-payment" value="upi" checked> UPI</label>
+        <label><input type="radio" name="delivery-payment" value="cod"> Cash on delivery</label>
+      </fieldset>
+      <div class="pay-destination" id="upi-destination">
+        <div><span>Pay to this UPI ID</span><strong id="upi-id"></strong></div>
+        <button class="copy-button" id="copy-upi" type="button">Copy ID</button>
+      </div>
+      <a class="button" id="pay-with-upi">Pay with UPI app <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" id="send-order-whatsapp" target="_blank" rel="noopener noreferrer"></a>
+      <p class="copy-status" id="copy-status" role="status"></p>
+      <p class="payment-note" id="payment-note"></p>
+    </section>
+    <section class="missing-order" id="missing-order" role="status" hidden>
+      <p id="missing-order-message">Your order details are unavailable. Return to the menu and try checkout again.</p>
+      <a class="button secondary" href="menu.html">Return to menu</a>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Amrutham Restaurant · Dine-in orders use UPI. Delivery orders can be paid by UPI or cash on delivery. <a href="tel:+919010067990">Call +91 90100 67990</a> · <a href="index.html#visit">Contact us</a></div>
+  </footer>
+  <script>
+    const UPI_ID = "9014937404@ybl";
+    const RESTAURANT_WHATSAPP = "919010067990";
+    const DELIVERY_FEE = 20;
+    const DELIVERY_PIN = "508254";
+    const currency = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+    const checkoutCard = document.querySelector("#checkout-card");
+    const missingOrder = document.querySelector("#missing-order");
+    const missingOrderMessage = document.querySelector("#missing-order-message");
+    const copyStatus = document.querySelector("#copy-status");
+    const payWithUpi = document.querySelector("#pay-with-upi");
+    const upiDestination = document.querySelector("#upi-destination");
+    const paymentNote = document.querySelector("#payment-note");
+    const whatsappButton = document.querySelector("#send-order-whatsapp");
+    let order;
+    let savedOrder;
+
+    try {
+      savedOrder = sessionStorage.getItem("amruthamPendingOrder");
+    } catch (error) {
+      console.error("Could not read the saved checkout order.", error);
+      missingOrderMessage.textContent = "This browser could not access the saved order. Return to the menu and try again.";
+      missingOrder.hidden = false;
+    }
+
+    if (!savedOrder && missingOrder.hidden) {
+      missingOrder.hidden = false;
+    } else if (savedOrder && missingOrder.hidden) {
+      try {
+        order = JSON.parse(savedOrder);
+      } catch (error) {
+        console.error("The saved checkout order is not valid JSON.", error);
+        missingOrderMessage.textContent = "The saved order is invalid. Return to the menu and try checkout again.";
+        missingOrder.hidden = false;
+      }
+    }
+
+    if (missingOrder.hidden) {
+      const fulfillment = order && order.fulfillment ? order.fulfillment : "dine-in";
+      const validItems = order && Array.isArray(order.items) && order.items.length > 0 &&
+        order.items.every((item) =>
+          item &&
+          typeof item.name === "string" &&
+          typeof item.category === "string" &&
+          (typeof item.optionLabel === "string" || item.optionLabel === null) &&
+          Number.isSafeInteger(item.price) &&
+          item.price > 0 &&
+          Number.isSafeInteger(item.quantity) &&
+          item.quantity > 0 &&
+          item.quantity <= 100
+        );
+      const validDelivery = fulfillment === "dine-in" ||
+        (fulfillment === "delivery" &&
+          typeof order.phone === "string" &&
+          /^[6-9][0-9]{9}$/.test(order.phone) &&
+          typeof order.address === "string" &&
+          order.address.trim() &&
+          order.pin === DELIVERY_PIN &&
+          order.deliveryFee === DELIVERY_FEE);
+      const validOrder = validItems &&
+        typeof order.name === "string" &&
+        order.name.trim() &&
+        typeof order.customerUid === "string" &&
+        order.customerUid &&
+        typeof order.customerEmail === "string" &&
+        order.customerEmail.trim() &&
+        ["dine-in", "delivery"].includes(fulfillment) &&
+        validDelivery;
+
+      if (!validOrder) {
+        missingOrderMessage.textContent = "Your saved order is invalid. Return to the menu and try checkout again.";
+        missingOrder.hidden = false;
+      } else {
+        const isDelivery = fulfillment === "delivery";
+        const total = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0) +
+          (isDelivery ? DELIVERY_FEE : 0);
+        const orderId = typeof order.id === "string" ? order.id : "AMR-ORDER";
+        const orderHeading = document.querySelector("#order-heading");
+        orderHeading.textContent = isDelivery ? "Delivery order summary" : "Dine-in order summary";
+        document.querySelector(".eyebrow").textContent = isDelivery ? "Delivery checkout" : "Dine-in checkout";
+        document.querySelector("#order-id").textContent = orderId;
+        document.querySelector("#customer-details").textContent = isDelivery
+          ? `Order for ${order.name} · Mobile ${order.phone} · Google account ${order.customerEmail}`
+          : `Order for ${order.name} · Google account ${order.customerEmail}${typeof order.table === "string" && order.table ? ` · Table ${order.table}` : ""}`;
+        document.querySelector("#order-total").textContent = currency.format(total);
+        document.querySelector("#upi-id").textContent = UPI_ID;
+        document.querySelector("#delivery-details").hidden = !isDelivery;
+        document.querySelector("#delivery-fee-row").hidden = !isDelivery;
+        if (isDelivery) {
+          document.querySelector("#delivery-details").textContent = `Delivery address: ${order.address} · PIN ${order.pin}`;
+          document.querySelector("#delivery-fee").textContent = currency.format(DELIVERY_FEE);
+        }
+
+        const orderItems = document.querySelector("#order-items");
+        order.items.forEach((item) => {
+          const row = document.createElement("li");
+          const description = document.createElement("span");
+          const subtotal = document.createElement("strong");
+          description.textContent = `${item.quantity} × ${item.name}${item.optionLabel ? ` · ${item.optionLabel}` : ""}`;
+          subtotal.textContent = currency.format(item.price * item.quantity);
+          row.append(description, subtotal);
+          orderItems.append(row);
+        });
+
+        const paymentMethodOptions = document.querySelector("#delivery-payment-method");
+        paymentMethodOptions.hidden = !isDelivery;
+        const orderTitle = document.querySelector("h1");
+        const intro = document.querySelector(".intro");
+
+        function updatePaymentMethod() {
+          const isCod = isDelivery &&
+            document.querySelector('input[name="delivery-payment"]:checked').value === "cod";
+          payWithUpi.hidden = isCod;
+          upiDestination.hidden = isCod;
+          orderTitle.textContent = isCod ? "Place your delivery order." : "Complete your payment.";
+          intro.textContent = isCod
+            ? "Pay cash to the delivery person when your order arrives, then send the order details to the restaurant."
+            : "Review your order, pay the total using UPI, and send the order details to the restaurant.";
+          whatsappButton.textContent = isCod
+            ? "Place cash-on-delivery order on WhatsApp"
+            : isDelivery ? "I’ve paid — send delivery order to WhatsApp" : "I’ve paid — send order to WhatsApp";
+          paymentNote.textContent = isCod
+            ? "Cash on delivery selected. The restaurant must confirm your delivery order by WhatsApp; delivery is limited to PIN 508254."
+            : "Check the recipient and amount in your UPI app before approving. This website cannot verify payments automatically. Your order is confirmed only after the restaurant checks the payment and confirms it.";
+
+          const paymentDetails = new URLSearchParams({
+            pa: UPI_ID,
+            pn: "Amrutham Restaurant",
+            am: total.toFixed(2),
+            cu: "INR",
+            tn: `${isDelivery ? "Delivery" : "Dine-in"} ${orderId}`
+          });
+          payWithUpi.href = `upi://pay?${paymentDetails.toString()}`;
+
+          const whatsappLines = order.items.map((item) =>
+            `- ${item.quantity} x ${item.name}${item.optionLabel ? ` (${item.optionLabel})` : ""} — ${currency.format(item.price * item.quantity)}`
+          );
+          const whatsappMessage = [
+            isCod
+              ? "Hello Amrutham! I would like to place this delivery order with cash on delivery."
+              : `Hello Amrutham! I have paid for this ${isDelivery ? "delivery" : "dine-in"} order via UPI. Please verify and confirm it.`,
+            `Order reference: ${orderId}`,
+            `Name: ${order.name}`,
+            `Google account: ${order.customerEmail}`,
+            isDelivery ? `Mobile: ${order.phone}` : "",
+            isDelivery ? `Delivery address: ${order.address}, PIN ${order.pin}` : "",
+            !isDelivery && typeof order.table === "string" && order.table ? `Table: ${order.table}` : "",
+            "",
+            ...whatsappLines,
+            isDelivery ? `Delivery fee: ${currency.format(DELIVERY_FEE)}` : "",
+            "",
+            `Total: ${currency.format(total)}`,
+            `Payment method: ${isCod ? "Cash on delivery" : "UPI"}`
+          ].filter(Boolean).join("\n");
+          whatsappButton.href = `https://wa.me/${RESTAURANT_WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`;
+        }
+
+        paymentMethodOptions.addEventListener("change", updatePaymentMethod);
+        updatePaymentMethod();
+        checkoutCard.hidden = false;
+      }
+    }
+
+    document.querySelector("#copy-upi").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(UPI_ID);
+        copyStatus.textContent = "UPI ID copied.";
+      } catch (error) {
+        console.error("Could not copy the UPI ID.", error);
+        copyStatus.textContent = "Could not copy automatically. Select and copy the UPI ID shown above.";
+      }
+    });
+  </script>
+</body>
+</html>

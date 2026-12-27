@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="Order food delivery from Amrutham Restaurant. Browse the full menu, add dishes to your cart, and checkout for delivery in PIN 508254.">
+  <title>Food Delivery | Amrutham Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="3d-site.css">
+  <script src="3d-site.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f1e7;
+      --muted: #aaa397;
+      --paper: #11100e;
+      --panel: #211e18;
+      --gold: #d7ad69;
+      --line: rgba(247, 241, 231, .14);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1320px, calc(100% - 40px)); margin: 0 auto; }
+    .topline { border-bottom: 1px solid var(--line); color: var(--muted); font-size: .72rem; letter-spacing: .07em; }
+    .topline .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+    .topline strong { color: var(--gold); font-weight: 600; }
+    .site-header { position: sticky; z-index: 5; top: 0; background: rgba(17,16,14,.94); backdrop-filter: blur(14px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font: 1.15rem var(--serif); }
+    .brand-name { font: 500 1rem/1.1 var(--serif); }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted); font: 500 .58rem var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 25px; font-size: .78rem; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 0; background: var(--gold); color: #1c1811; cursor: pointer; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .nav-cta:hover, .button:hover { background: #e7c58c; }
+    .menu-toggle { display: none; padding: 9px 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+    .menu-main { min-height: calc(100vh - 150px); padding: 50px 0 90px; }
+    .menu-title { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 29px; }
+    .eyebrow { color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 10px 0 0; font: 500 clamp(2.5rem, 5vw, 4rem)/1.08 var(--serif); letter-spacing: -.025em; }
+    .menu-title p { max-width: 430px; margin: 0 0 3px; color: var(--muted); font-size: .85rem; line-height: 1.75; }
+    .menu-controls { display: grid; grid-template-columns: minmax(230px, 360px) 1fr; gap: 20px; align-items: center; }
+    .menu-search { width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 4px; background: #1a1814; color: var(--ink); font: .88rem var(--sans); }
+    .menu-search::placeholder { color: var(--muted); }
+    .category-tabs { display: flex; gap: 7px; overflow-x: auto; padding: 3px 1px 9px; scrollbar-width: thin; }
+    .category-tab { flex: 0 0 auto; min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 18px; background: transparent; color: var(--muted); cursor: pointer; font-size: .68rem; }
+    .category-tab[aria-pressed="true"], .category-tab:hover { border-color: var(--gold); background: rgba(215,173,105,.12); color: var(--gold); }
+    .menu-result-count { margin: 16px 0 8px; color: var(--muted); font-size: .72rem; }
+    .dish-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .dish-card { min-width: 0; }
+    .dish-gallery-item { position: relative; display: block; width: 100%; aspect-ratio: 1; overflow: hidden; padding: 0; border: 0; border-radius: 2px; background: #171511; color: var(--ink); cursor: pointer; text-align: left; }
+    .dish-gallery-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+    .dish-gallery-item:hover img { transform: scale(1.045); }
+    .dish-gallery-caption { position: absolute; inset: auto 0 0; display: grid; gap: 3px; padding: 34px 10px 9px; background: linear-gradient(transparent, rgba(0,0,0,.84)); }
+    .dish-gallery-caption small { overflow: hidden; color: rgba(255,255,255,.82); font-size: .61rem; text-overflow: ellipsis; white-space: nowrap; }
+    .dish-gallery-caption strong { overflow: hidden; font-size: .8rem; font-weight: 600; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+    .dish-gallery-caption span { color: #f0cd8b; font-size: .7rem; }
+    .menu-empty { grid-column: 1 / -1; padding: 34px; color: var(--muted); text-align: center; }
+
+    .dish-preview { width: min(900px, 100vw); height: min(900px, 100dvh); max-width: none; max-height: none; margin: auto; padding: 18px; border: 0; background: #11100e; color: var(--ink); }
+    .dish-preview[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; }
+    .dish-preview::backdrop { background: rgba(0,0,0,.84); }
+    .preview-topbar { display: flex; justify-content: flex-end; }
+    .preview-close { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.08); color: var(--ink); cursor: pointer; font-size: 1.3rem; }
+    .preview-image-frame { display: grid; min-height: 0; place-items: center; overflow: hidden; background: #080808; }
+    .preview-image-frame img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .preview-details { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 20px; }
+    .preview-text small { color: var(--gold); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+    .preview-text h2 { margin: 5px 0 0; font: 500 1.5rem var(--serif); }
+    .preview-price { color: var(--gold); font-weight: 700; }
+    .preview-option { grid-column: 1; min-height: 42px; padding: 0 12px; border: 1px solid var(--line); background: #1d1a15; color: var(--ink); }
+    .preview-add { grid-column: 2; grid-row: 1 / 3; }
+
+    .cart-fab { position: fixed; z-index: 20; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 17px; border: 0; border-radius: 28px; background: var(--gold); color: #1c1811; box-shadow: 0 8px 30px rgba(0,0,0,.4); cursor: pointer; font-weight: 700; }
+    .cart-count { display: grid; min-width: 23px; height: 23px; place-items: center; border-radius: 50%; background: #1c1811; color: var(--gold); font-size: .72rem; }
+    .cart-overlay { position: fixed; z-index: 29; inset: 0; padding: 0; border: 0; background: rgba(0,0,0,.65); }
+    .cart-overlay[hidden], .cart-drawer[hidden] { display: none; }
+    .cart-drawer { position: fixed; z-index: 30; top: 0; right: 0; bottom: 0; display: flex; flex-direction: column; width: min(460px, 100%); padding: 24px; overflow-y: auto; border-left: 1px solid var(--line); background: var(--paper); box-shadow: -15px 0 45px rgba(0,0,0,.3); }
+    .cart-header { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .cart-header h2 { margin: 0; font: 500 1.8rem var(--serif); }
+    .cart-close { width: 40px; height: 40px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 1.3rem; }
+    .cart-items { display: grid; gap: 12px; padding: 20px 0; }
+    .cart-line { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .cart-line h3 { margin: 0 0 4px; font: 500 .95rem var(--serif); }
+    .cart-line p { margin: 0; color: var(--muted); font-size: .74rem; }
+    .cart-line-total { text-align: right; }
+    .cart-line-total strong { display: block; margin-bottom: 7px; color: var(--gold); font-size: .85rem; }
+    .quantity-control { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-size: .8rem; }
+    .quantity-control button { width: 26px; height: 26px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+    .cart-remove { display: block; margin: 7px 0 0 auto; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: .7rem; text-decoration: underline; }
+    .cart-empty { padding: 35px 5px; color: var(--muted); text-align: center; }
+    .cart-summary { margin-top: auto; padding-top: 17px; border-top: 1px solid var(--line); }
+    .order-type { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 0 0 14px; padding: 12px; border: 1px solid var(--line); }
+    .order-type legend { padding: 0 5px; color: var(--muted); font-size: .7rem; }
+    .order-type label { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); font-size: .78rem; }
+    .order-type input { accent-color: var(--gold); }
+    .cart-total { display: flex; justify-content: space-between; margin-bottom: 16px; font-weight: 700; }
+    .cart-total strong { color: var(--gold); }
+    .cart-fee { display: flex; justify-content: space-between; margin: 0 0 8px; color: var(--muted); font-size: .78rem; }
+    .cart-customer { display: grid; gap: 11px; margin-bottom: 14px; }
+    .cart-customer label { display: grid; gap: 6px; color: var(--muted); font-size: .7rem; }
+    .cart-customer input, .delivery-fields input, .delivery-fields textarea { width: 100%; min-height: 42px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0; background: var(--panel); color: var(--ink); font: .85rem var(--sans); }
+    .delivery-fields { display: grid; gap: 11px; margin-bottom: 14px; }
+    .delivery-fields label { display: grid; gap: 6px; color: var(--muted); font-size: .7rem; }
+    .delivery-fields textarea { min-height: 76px; padding: 10px; resize: vertical; }
+    .delivery-fields input[readonly] { color: var(--muted); }
+    .delivery-info { margin: 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+    .delivery-fields[hidden], .cart-customer [hidden], .cart-fee[hidden] { display: none; }
+    .cart-account { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+    .cart-account p { margin: 0; color: var(--muted); font-size: .7rem; line-height: 1.5; }
+    .cart-account button { flex: 0 0 auto; min-height: 38px; padding: 0 11px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: .68rem; }
+    .cart-account button:hover { border-color: var(--gold); color: var(--gold); }
+    .cart-account button:disabled { cursor: not-allowed; opacity: .5; }
+    .cart-account button[hidden] { display: none; }
+    .send-order { display: flex; width: 100%; }
+    .send-order:disabled { opacity: .45; cursor: not-allowed; }
+    .cart-note { margin: 11px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.65; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; }
+    .footer-row a:hover { color: var(--gold); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    @media (max-width: 1050px) {
+      .dish-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .menu-title { align-items: start; flex-direction: column; gap: 14px; }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 620px); }
+      .topline .wrap { justify-content: center; text-align: center; }
+      .topline .location { display: none; }
+      .nav { min-height: 68px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px 24px; border-bottom: 1px solid var(--line); background: #171511; flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .menu-main { padding-top: 35px; }
+      .menu-controls { grid-template-columns: 1fr; gap: 12px; }
+      .category-tabs { margin: 0 -4px; }
+      .dish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
+      .dish-gallery-caption { padding: 28px 6px 6px; }
+      .dish-gallery-caption small { font-size: .52rem; }
+      .dish-gallery-caption strong { font-size: .62rem; }
+      .dish-gallery-caption span { font-size: .57rem; }
+      .dish-preview { width: 100vw; height: 100dvh; margin: 0; padding: 12px; }
+      .preview-details { grid-template-columns: 1fr; gap: 10px; }
+      .preview-option, .preview-add { grid-column: 1; grid-row: auto; }
+      .preview-add { width: 100%; }
+      .cart-fab { right: 13px; bottom: 13px; }
+      .cart-drawer { padding: 19px; }
+      .footer-row { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to delivery menu</a>
+  <div class="topline">
+    <div class="wrap">
+      <span><strong>Amrutham Food Delivery</strong> · Delivery in PIN 508254 · ₹20 delivery fee</span>
+      <span class="location">NH 65 · Akkinepallivari Lingotam, Telangana</span>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html#home" aria-label="Amrutham home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Amrutham<small>Restaurant &amp; Luxury Rooms</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav class="nav-links" id="navigation" aria-label="Main navigation">
+        <a href="index.html#home">Home</a>
+        <a href="menu.html">Dine-in menu</a>
+        <a href="#menu">Delivery menu</a>
+        <a href="index.html#visit">Contact us</a>
+        <a href="login.html">Customer sign in</a>
+        <a class="nav-cta" href="tel:+919010067990">Call now <span aria-hidden="true">☎</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="menu-main wrap" id="menu">
+    <div class="menu-title">
+      <div>
+        <span class="eyebrow">Fresh from Amrutham to your door</span>
+        <h1>Order food delivery.</h1>
+      </div>
+      <p>Browse the complete menu, choose your favourites, and have them delivered to PIN 508254. Add your address and mobile number at checkout, then pay by UPI or cash on delivery. Delivery fee ₹20. Photos are representative.</p>
+    </div>
+    <div class="menu-controls">
+      <input class="menu-search" id="menu-search" type="search" aria-label="Search dishes" placeholder="Search dishes — biryani, paneer, tea…" autocomplete="off">
+      <div class="category-tabs" id="category-tabs" aria-label="Filter menu by category"></div>
+    </div>
+    <p class="menu-result-count" id="menu-result-count" aria-live="polite"></p>
+    <div class="dish-grid" id="dish-grid"></div>
+  </main>
+
+  <button class="cart-fab" id="cart-toggle" type="button" aria-controls="cart-drawer" aria-expanded="false">
+    Your cart <span class="cart-count" id="cart-count">0</span>
+  </button>
+  <button class="cart-overlay" id="cart-overlay" type="button" aria-label="Close cart" hidden></button>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-header">
+      <h2 id="cart-title">Your order</h2>
+      <button class="cart-close" id="cart-close" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-summary">
+      <fieldset class="order-type">
+        <legend>Order type</legend>
+        <label><input type="radio" name="fulfillment" value="delivery" checked> Deliver to my address</label>
+      </fieldset>
+      <div class="cart-fee" id="delivery-fee-row" hidden><span>Delivery fee</span><strong>₹20</strong></div>
+      <div class="cart-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+      <div class="cart-customer">
+        <label for="order-name">Your name
+          <input id="order-name" autocomplete="name" required>
+        </label>
+        <label for="table-number" id="table-number-field">Table number (optional)
+          <input id="table-number" inputmode="numeric" placeholder="Add if you are already seated">
+        </label>
+      </div>
+      <div class="delivery-fields" id="delivery-fields" hidden>
+        <label for="delivery-phone">Mobile number
+          <input id="delivery-phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required>
+        </label>
+        <label for="delivery-address">Full delivery address
+          <textarea id="delivery-address" autocomplete="street-address" placeholder="House/flat, street, locality, landmark" required></textarea>
+        </label>
+        <label for="delivery-pin">Delivery PIN code
+          <input id="delivery-pin" value="508254" inputmode="numeric" readonly>
+        </label>
+        <p class="delivery-info">Delivery is available only in PIN 508254. The ₹20 fee is added to your order total.</p>
+      </div>
+      <div class="cart-account">
+        <p id="cart-account-message" role="status" aria-live="polite">Sign in with Google before placing your order. Your Google email is shared with the restaurant.</p>
+        <button id="cart-google-sign-in" type="button">Continue with Google</button>
+      </div>
+      <button class="button send-order" id="send-order" type="button">Proceed to payment <span aria-hidden="true">↗</span></button>
+      <p class="cart-note" id="checkout-note" role="status">Checkout opens a UPI payment page. Payment is not confirmed until the restaurant verifies it.</p>
+    </div>
+  </aside>
+  <dialog class="dish-preview" id="dish-preview" aria-labelledby="preview-title">
+    <div class="preview-topbar">
+      <button class="preview-close" id="preview-close" type="button" aria-label="Close dish photo">×</button>
+    </div>
+    <div class="preview-image-frame"><img id="preview-image" alt=""></div>
+    <div class="preview-details">
+      <div class="preview-text">
+        <small id="preview-category"></small>
+        <h2 id="preview-title"></h2>
+      </div>
+      <span class="preview-price" id="preview-price"></span>
+      <select class="preview-option" id="preview-option" aria-label="Choose dish option"></select>
+      <button class="button preview-add" id="preview-add" type="button">Add to cart</button>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>Amrutham Restaurant &amp; Luxury Rooms · 9, NH 65, Akkinepallivari Lingotam, Telangana 508254</span>
+      <a href="tel:+919010067990">Call +91 90100 67990</a>
+      <a href="menu.html">Dine-in menu</a>
+      <a href="index.html#home">Back to home ↑</a>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    const menuGroups = [
+      { category: "Veg Curries", items: [
+        ["Dal Fry", 120], ["Dal Tadka", 140], ["Dal Palak", 150], ["Mixed Veg Curry", 160],
+        ["Plain Palak", 120], ["Palak Paneer", 200], ["Paneer Butter Masala", 200],
+        ["Kaju Paneer", 200], ["Kaju Tomato", 200], ["Kaju Curry", 200], ["Tomato Curry", 120],
+        ["Aloo Curry", 120], ["Aloo Tomato", 120], ["Aloo Gobi", 150], ["Aloo Palak", 150],
+        ["Gobi Masala", 150]
+      ] },
+      { category: "Non-Veg Curries", items: [
+        ["Chicken Curry", 250, 300], ["Chicken Fry", 250, 300], ["Butter Chicken", 250, 300],
+        ["Ginger Chicken", 250, 300], ["Kadai Chicken", 250, 300], ["Punjabi Chicken", 250, 300],
+        ["Lamba Chicken", 300, 350], ["Kaju Chicken", 250, 300], ["Hyderabad Chicken", 250, 300],
+        ["Telangana Chicken", 250, 300]
+      ] },
+      { category: "Egg Curries", items: [
+        ["Egg Curry", 120], ["Egg Keema", 120], ["Egg Masala", 140], ["Egg Bhurji", 120],
+        ["Egg Tomato", 140]
+      ] },
+      { category: "Veg Starters", items: [
+        ["Veg Manchuria", 150], ["Veg 65", 150], ["Veg Chilli", 150], ["Onion Pakoda", 120],
+        ["Paneer 65", 250], ["Paneer Manchuria", 250], ["Paneer Bhurji", 250],
+        ["Paneer Fry", 250], ["Paneer Pakoda", 250]
+      ] },
+      { category: "Egg Starters", items: [
+        ["Egg Chilli", 150], ["Egg Pakoda", 180], ["Egg Chatpat", 200], ["Boiled Egg Fry", 150],
+        ["Omelette", 50], ["Egg Manchuria", 180], ["Egg 65", 180]
+      ] },
+      { category: "Chicken Starters", items: [
+        ["Chicken Manchuria", 300], ["Chilli Chicken", 300], ["Chicken 65", 300],
+        ["Dry Chicken", 320], ["Chicken Roast", 320], ["Pepper Chicken", 350],
+        ["Chicken Pakoda", 360], ["Chicken Majestic", 360]
+      ] },
+      { category: "Fried Rice", items: [
+        ["Vegetable Fried Rice", 100], ["Gobi Fried Rice", 120], ["Paneer Fried Rice", 120],
+        ["Jeera Rice", 100], ["Tomato Rice", 100], ["Kaju Fried Rice", 150],
+        ["Mushroom Fried Rice", 120], ["Baby Corn Fried Rice", 120], ["Egg Fried Rice", 120],
+        ["Double Egg Fried Rice", 130], ["Chicken Fried Rice", 140],
+        ["Double Egg Chicken Fried Rice", 150], ["Lemon Rice", 100], ["Curd Rice", 100],
+        ["Bagara with Chicken Curry", 150], ["Bagara with Chicken Fry", 190],
+        ["Bagara with Fish Curry", 200], ["Bagara with Prawns Curry", 220]
+      ] },
+      { category: "Biryanis", items: [
+        ["Veg Biryani", 130], ["Paneer Biryani", 150], ["Kaju Biryani", 180, 280],
+        ["Mushroom Biryani", 170, 240], ["Baby Corn Biryani", 170, 240], ["Egg Biryani", 150],
+        ["Chicken Biryani", 170, 230], ["Chicken Fry Piece Biryani", 170, 240],
+        ["Chicken Dum Biryani", 170, 230], ["Prawns Biryani", 200, 380],
+        ["Fish Biryani", 180, 350]
+      ] },
+      { category: "Roti Items", items: [
+        ["Chapathi", 15], ["Parota", 25], ["Pulka", 10], ["Tandoori Roti", 20],
+        ["Butter Roti", 30], ["Plain Naan", 30], ["Butter Naan", 50]
+      ] },
+      { category: "Milkshakes", items: [
+        ["Litchi", 80], ["Chocolate", 80], ["Mango", 80], ["Butterscotch", 80],
+        ["Strawberry", 80], ["Blueberry", 80], ["Oreo", 90], ["Cold Coffee", 90]
+      ] },
+      { category: "Chillers", items: [
+        ["Lemon Soda Salt", 40], ["Lemon Soda Sweet", 50], ["Lemon Soda Sweet & Salt", 60],
+        ["Lassi", 50], ["Sabja Lassi", 60], ["Buttermilk", 40]
+      ] },
+      { category: "Mojitos", items: [
+        ["Lemon Mint", 70], ["Strawberry", 60], ["Orange", 60], ["Blue Curacao", 60]
+      ] },
+      { category: "French Fries", items: [
+        ["French Fries (Plain)", 80], ["French Fries (Peri Peri)", 90],
+        ["French Fries (Cheese)", 110], ["French Fries (Cheese & Mayo)", 120]
+      ] },
+      { category: "Tea & Hot Drinks", items: [
+        ["Tea", 20], ["Black Tea", 20], ["Kadak Tea", 20], ["Ginger Tea", 25],
+        ["Masala Tea", 25], ["Ilayachi Tea", 25], ["Badam Tea", 30], ["Chocolate Tea", 30],
+        ["Green Tea", 20], ["Lemon Tea", 20], ["Boost", 30], ["Horlicks", 30],
+        ["Coffee", 30], ["Special Coffee", 35], ["Black Coffee", 20]
+      ] }
+    ];
+    const menuProducts = menuGroups.flatMap(({ category, items }) =>
+      items.map(([name, ...prices]) => ({
+        category,
+        name,
+        options: prices.map((price, index) => ({
+          label: prices.length === 1 ? "" : category === "Non-Veg Curries"
+            ? index === 0 ? "Bone" : "Boneless"
+            : index === 0 ? "Single" : "Full",
+          price
+        }))
+      }))
+    );
+    const menuImages = {
+      "Veg Curries": {
+        "Dal Fry": "photo-1788603092417-a01e665e0ab2",
+        "Dal Tadka": "photo-1756821753226-c0fc88056cf7",
+        "Dal Palak": "photo-1755090154817-58d9d36ec988",
+        "Mixed Veg Curry": "photo-1789990642036-e10c2df4fc81",
+        "Plain Palak": "photo-1712757248842-04f6e3844374",
+        "Palak Paneer": "photo-1536304575888-ccb70eeef59b",
+        "Paneer Butter Masala": "photo-1631452180519-c014fe946bc7",
+        "Kaju Paneer": "photo-1793984641851-6486b88e4d82",
+        "Kaju Tomato": "photo-1707448829764-9474458021ed",
+        "Kaju Curry": "photo-1587040690786-b091531837a2",
+        "Tomato Curry": "photo-1710091691780-c7eb0dc50cf8",
+        "Aloo Curry": "photo-1789990642580-58a36f812d11",
+        "Aloo Tomato": "photo-1789990642068-0840cf55e1cf",
+        "Aloo Gobi": "photo-1778439800378-6f67fd8ec219",
+        "Aloo Palak": "photo-1767114915936-745dd372f1d8",
+        "Gobi Masala": "photo-1714383611436-7272fa987320"
+      },
+      "Non-Veg Curries": {
+        "Chicken Curry": "photo-1708782344490-9026aaa5eec7",
+        "Chicken Fry": "photo-1697155406147-7d640cbba0e7",
+        "Butter Chicken": "photo-1772730065344-4cf131b39951",
+        "Ginger Chicken": "photo-1603496987351-f84a3ba5ec85",
+        "Kadai Chicken": "photo-1574653853027-5382a3d23a15",
+        "Punjabi Chicken": "photo-1764304733301-3a9f335f0c67",
+        "Lamba Chicken": "photo-1565557623262-b51c2513a641",
+        "Kaju Chicken": "photo-1571076425089-164b93bc4936",
+        "Hyderabad Chicken": "photo-1775211578178-61f06027adf3",
+        "Telangana Chicken": "photo-1742599361539-f096753d1100"
+      },
+      "Egg Curries": {
+        "Egg Curry": "photo-1764315197254-94385571df22",
+        "Egg Keema": "photo-1691480158362-d958b907dc35",
+        "Egg Masala": "photo-1623773005285-ba3fd22521a8",
+        "Egg Bhurji": "photo-1587486913049-53fc88980cfc",
+        "Egg Tomato": "photo-1582169505937-b9992bd01ed9"
+      },
+      "Veg Starters": {
+        "Veg Manchuria": "photo-1676976196632-d0f4be7af574",
+        "Veg 65": "photo-1613764816537-a43baeb559c1",
+        "Veg Chilli": "photo-1653107511063-42201dd9972e",
+        "Onion Pakoda": "photo-1767114915965-7abe87d7c7d8",
+        "Paneer 65": "photo-1788843303849-40b7eea25824",
+        "Paneer Manchuria": "photo-1676976197084-a7b35e0d2537",
+        "Paneer Bhurji": "photo-1793093399980-78c115de8377",
+        "Paneer Fry": "photo-1757445060102-5a2de67e1af9",
+        "Paneer Pakoda": "photo-1765360024331-25b63e85272e"
+      },
+      "Egg Starters": {
+        "Egg Chilli": "photo-1576343123473-0e7d3a34c5da",
+        "Egg Pakoda": "photo-1614593950879-e71f6a4da2b7",
+        "Egg Chatpat": "photo-1657196118354-f25f29fe636d",
+        "Boiled Egg Fry": "photo-1742664971854-9c49df1138c9",
+        "Omelette": "photo-1646579933415-92109f9805df",
+        "Egg Manchuria": "photo-1572363644253-3daacc7acd0d",
+        "Egg 65": "photo-1776596098544-da6dfa13191d"
+      },
+      "Chicken Starters": {
+        "Chicken Manchuria": "photo-1578500318083-58053cb41f9f",
+        "Chilli Chicken": "photo-1750190624738-388a95f67131",
+        "Chicken 65": "photo-1779469716764-d9eeaf9d1ea4",
+        "Dry Chicken": "photo-1675063181362-d5d037db4214",
+        "Chicken Roast": "photo-1693820488674-4f8c98fbc0f9",
+        "Pepper Chicken": "photo-1766567461692-32c352d198d4",
+        "Chicken Pakoda": "photo-1786232461126-e27e970b003b",
+        "Chicken Majestic": "photo-1687020835890-b0b8c6a04613"
+      },
+      "Fried Rice": {
+        "Vegetable Fried Rice": "photo-1788620866959-a7518ceee981",
+        "Gobi Fried Rice": "photo-1788620867015-3ad1c776b8c3",
+        "Paneer Fried Rice": "photo-1603133872878-684f208fb84b",
+        "Jeera Rice": "photo-1789991184293-224a84e41900",
+        "Tomato Rice": "photo-1599354607438-a8b75ed1ac8c",
+        "Kaju Fried Rice": "photo-1741231953125-96d4ab264d96",
+        "Mushroom Fried Rice": "photo-1747628857854-1c2c1395638c",
+        "Baby Corn Fried Rice": "photo-1626266800035-0f65355cb33a",
+        "Egg Fried Rice": "photo-1591100497919-d3f8bab8ffab",
+        "Double Egg Fried Rice": "photo-1751618646882-4221d5e3b1c2",
+        "Chicken Fried Rice": "photo-1784902540665-f6ab6dfef921",
+        "Double Egg Chicken Fried Rice": "photo-1579112965143-9139ed2a522a",
+        "Lemon Rice": "photo-1733414717545-1d7031befbcf",
+        "Curd Rice": "photo-1633383718081-22ac93e3db65",
+        "Bagara with Chicken Curry": "photo-1711021985985-13a3c8925699",
+        "Bagara with Chicken Fry": "photo-1691171047345-dbcd78402f9e",
+        "Bagara with Fish Curry": "photo-1778785241914-7f75ca16a92d",
+        "Bagara with Prawns Curry": "photo-1781332145637-5e14298f3f26"
+      },
+      "Biryanis": {
+        "Veg Biryani": "photo-1788538397153-2d657cd6ca00",
+        "Paneer Biryani": "photo-1789992252165-28c05878c442",
+        "Kaju Biryani": "photo-1755090154731-6b4f221490c3",
+        "Mushroom Biryani": "photo-1596560520688-e1ecc9da2099",
+        "Baby Corn Biryani": "photo-1603558458278-8c72c01d4be2",
+        "Egg Biryani": "photo-1644677859249-e0c8f5b4a74b",
+        "Chicken Biryani": "photo-1782541370275-6761522e39d1",
+        "Chicken Fry Piece Biryani": "photo-1716550781939-beb7d7247aae",
+        "Chicken Dum Biryani": "photo-1589302168068-964664d93dc0",
+        "Prawns Biryani": "photo-1563379091339-03b21ab4a4f8",
+        "Fish Biryani": "photo-1599043513900-ed6fe01d3833"
+      },
+      "Roti Items": {
+        "Chapathi": "photo-1780907084874-14d202d39bf1",
+        "Parota": "photo-1789993496277-33397db03554",
+        "Pulka": "photo-1600935926387-12d9b03066f0",
+        "Tandoori Roti": "photo-1697155406014-04dc649b0953",
+        "Butter Roti": "photo-1655979284091-eea0e93405ee",
+        "Plain Naan": "photo-1756821752957-00bfcadc3748",
+        "Butter Naan": "photo-1756821753151-0879e7862e50"
+      },
+      "Milkshakes": {
+        "Litchi": "photo-1693857229803-f481b6dde63c",
+        "Chocolate": "photo-1726039468346-2f3e0f1f5b52",
+        "Mango": "photo-1623065422902-30a2d299bbe4",
+        "Butterscotch": "photo-1775708838877-a3b8d7383c31",
+        "Strawberry": "photo-1579954115545-a95591f28bfc",
+        "Blueberry": "photo-1643470758221-45463a3d210a",
+        "Oreo": "photo-1786783506862-8ccc1b738a38",
+        "Cold Coffee": "photo-1578314675249-a6910f80cc4e"
+      },
+      "Chillers": {
+        "Lemon Soda Salt": "photo-1570878080527-ef8993f691cf",
+        "Lemon Soda Sweet": "photo-1583578449206-ac0980dd77b7",
+        "Lemon Soda Sweet & Salt": "photo-1676976198299-2fe4f66bce07",
+        "Lassi": "photo-1677827111269-2895063ffc95",
+        "Sabja Lassi": "photo-1676976198567-454aac912a69",
+        "Buttermilk": "photo-1630409346699-79481a79db52"
+      },
+      "Mojitos": {
+        "Lemon Mint": "photo-1555949366-819808d99159",
+        "Strawberry": "photo-1736742270578-f67c0c262e51",
+        "Orange": "photo-1618799805265-4f27cb61ede9",
+        "Blue Curacao": "photo-1551782450-3939704166fc"
+      },
+      "French Fries": {
+        "French Fries (Plain)": "photo-1630384060421-cb20d0e0649d",
+        "French Fries (Peri Peri)": "photo-1630431341973-02e1b662ec35",
+        "French Fries (Cheese)": "photo-1639744210631-209fce3e256c",
+        "French Fries (Cheese & Mayo)": "photo-1762284513031-3d7ad15562bc"
+      },
+      "Tea & Hot Drinks": {
+        "Tea": "photo-1792143663827-c77f1c1f2d71",
+        "Black Tea": "photo-1722654583863-6116ec8f247a",
+        "Kadak Tea": "photo-1609670438772-9cf3afc5052b",
+        "Ginger Tea": "photo-1762708156343-26472227daeb",
+        "Masala Tea": "photo-1630748662359-40a2105640c7",
+        "Ilayachi Tea": "photo-1778603000144-c9b3037e0145",
+        "Badam Tea": "photo-1647619926270-e46be5a5c53e",
+        "Chocolate Tea": "photo-1546641555-20676239fb5d",
+        "Green Tea": "photo-1724166624094-70adbc1a0a85",
+        "Lemon Tea": "photo-1682530017002-34e2cb7b1653",
+        "Boost": "photo-1695809725756-4cc167d0d15e",
+        "Horlicks": "photo-1757857843388-b8e0127e1cef",
+        "Coffee": "photo-1647919234555-3d06e2c923f4",
+        "Special Coffee": "photo-1643553021125-8c05c64526a3",
+        "Black Coffee": "photo-1753572736794-1c6d1199aa50"
+      }
+    };
+    const currency = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    });
+    const categoryTabs = document.querySelector("#category-tabs");
+    const dishGrid = document.querySelector("#dish-grid");
+    const menuSearch = document.querySelector("#menu-search");
+    const menuResultCount = document.querySelector("#menu-result-count");
+    const dishPreview = document.querySelector("#dish-preview");
+    const previewImage = document.querySelector("#preview-image");
+    const previewCategory = document.querySelector("#preview-category");
+    const previewTitle = document.querySelector("#preview-title");
+    const previewPrice = document.querySelector("#preview-price");
+    const previewOption = document.querySelector("#preview-option");
+    const previewAdd = document.querySelector("#preview-add");
+    const cart = new Map();
+    let activeCategory = "All";
+    let activePreviewIndex = null;
+
+    function renderCategoryTabs() {
+      const categories = ["All", ...menuGroups.map(({ category }) => category)];
+      categoryTabs.innerHTML = categories.map((category) =>
+        `<button class="category-tab" type="button" aria-pressed="${category === activeCategory}" data-category="${category}">${category}</button>`
+      ).join("");
+    }
+
+    function renderMenu() {
+      const searchTerm = menuSearch.value.trim().toLocaleLowerCase();
+      const visibleProducts = menuProducts
+        .map((product, index) => ({ ...product, index }))
+        .filter((product) =>
+          (activeCategory === "All" || product.category === activeCategory) &&
+          (!searchTerm || `${product.name} ${product.category}`.toLocaleLowerCase().includes(searchTerm))
+        );
+
+      menuResultCount.textContent = `${visibleProducts.length} ${visibleProducts.length === 1 ? "dish" : "dishes"}`;
+      dishGrid.innerHTML = visibleProducts.length ? visibleProducts.map((product) => {
+        const priceLabel = product.options.length === 1
+          ? currency.format(product.options[0].price)
+          : `${currency.format(product.options[0].price)}–${currency.format(product.options[product.options.length - 1].price)}`;
+        return `<article class="dish-card">
+          <button class="dish-gallery-item" type="button" data-open-product="${product.index}" aria-label="View ${product.name}, ${priceLabel}">
+            <img src="https://images.unsplash.com/${menuImages[product.category][product.name]}?auto=format&amp;fit=crop&amp;w=480&amp;h=480&amp;q=80" alt="${product.name}, representative photo" loading="lazy" decoding="async">
+            <span class="dish-gallery-caption">
+              <small>${product.category}</small>
+              <strong>${product.name}</strong>
+              <span>${priceLabel}</span>
+            </span>
+          </button>
+        </article>`;
+      }).join("") : `<p class="menu-empty">No dishes match your search. Try another dish or category.</p>`;
+    }
+
+    const menuToggle = document.querySelector("#menu-toggle");
+    const navigation = document.querySelector("#navigation");
+    const cartToggle = document.querySelector("#cart-toggle");
+    const cartDrawer = document.querySelector("#cart-drawer");
+    const cartOverlay = document.querySelector("#cart-overlay");
+    const cartCount = document.querySelector("#cart-count");
+    const cartItems = document.querySelector("#cart-items");
+    const cartTotal = document.querySelector("#cart-total");
+    const orderName = document.querySelector("#order-name");
+    const tableNumber = document.querySelector("#table-number");
+    const tableNumberField = document.querySelector("#table-number-field");
+    const deliveryFields = document.querySelector("#delivery-fields");
+    const deliveryFeeRow = document.querySelector("#delivery-fee-row");
+    const deliveryPhone = document.querySelector("#delivery-phone");
+    const deliveryAddress = document.querySelector("#delivery-address");
+    const deliveryPin = document.querySelector("#delivery-pin");
+    const sendOrder = document.querySelector("#send-order");
+    const checkoutNote = document.querySelector("#checkout-note");
+    const accountMessage = document.querySelector("#cart-account-message");
+    const googleSignInButton = document.querySelector("#cart-google-sign-in");
+    const accountNavLink = document.querySelector('#navigation a[href="login.html"]');
+    const deliveryFee = 20;
+    const deliveryPostalCode = "508254";
+    let customerAuth = null;
+    let currentCustomer = null;
+
+    function isFirebaseConfigured() {
+      const config = window.amruthamFirebaseConfig;
+      return !!config
+        && ["apiKey", "authDomain", "projectId", "appId"].every((key) =>
+          typeof config[key] === "string" && config[key] && !config[key].startsWith("YOUR_")
+        );
+    }
+
+    function updateCustomer(user) {
+      currentCustomer = user;
+      if (user) {
+        accountMessage.textContent = `Signed in as ${user.email || user.displayName || "Google customer"}. Your order will include this account.`;
+        googleSignInButton.hidden = true;
+        accountNavLink.textContent = "My account";
+        if (!orderName.value && user.displayName) orderName.value = user.displayName;
+      } else {
+        accountMessage.textContent = "Sign in with Google before placing your order. Your Google email is shared with the restaurant.";
+        googleSignInButton.hidden = false;
+        accountNavLink.textContent = "Customer sign in";
+      }
+    }
+
+    if (window.firebase && firebase.auth && isFirebaseConfigured()) {
+      try {
+        const config = window.amruthamFirebaseConfig;
+        if (!firebase.apps.length) {
+          firebase.initializeApp({
+            apiKey: config.apiKey,
+            authDomain: config.authDomain,
+            projectId: config.projectId,
+            appId: config.appId,
+            storageBucket: config.storageBucket,
+            messagingSenderId: config.messagingSenderId,
+            measurementId: config.measurementId
+          });
+        }
+        customerAuth = firebase.auth();
+        customerAuth.onAuthStateChanged(updateCustomer, (error) => {
+          console.error("Could not read the customer's sign-in state.", error);
+          accountMessage.textContent = "Could not check your sign-in. Refresh the page and try again.";
+        });
+      } catch (error) {
+        console.error("Could not initialize food-order sign-in.", error);
+        googleSignInButton.disabled = true;
+        accountMessage.textContent = "Google sign-in could not be initialized. Refresh the page and try again.";
+      }
+    } else {
+      googleSignInButton.disabled = true;
+      accountMessage.textContent = "Google sign-in will be available after Firebase is configured.";
+    }
+
+    function isDeliverySelected() {
+      return document.querySelector('input[name="fulfillment"]:checked').value === "delivery";
+    }
+
+    function setCartOpen(isOpen) {
+      cartDrawer.hidden = !isOpen;
+      cartOverlay.hidden = !isOpen;
+      cartToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) document.querySelector("#cart-close").focus();
+      else cartToggle.focus();
+    }
+
+    function renderCart() {
+      const entries = Array.from(cart.entries());
+      const itemCount = entries.reduce((sum, [, item]) => sum + item.quantity, 0);
+      const subtotal = entries.reduce((sum, [, item]) => sum + item.price * item.quantity, 0);
+      const isDelivery = isDeliverySelected();
+      const total = subtotal + (isDelivery && itemCount ? deliveryFee : 0);
+      cartCount.textContent = itemCount;
+      cartTotal.textContent = currency.format(total);
+      deliveryFeeRow.hidden = !isDelivery || itemCount === 0;
+      deliveryFields.hidden = !isDelivery;
+      tableNumberField.hidden = isDelivery;
+      checkoutNote.textContent = isDelivery
+        ? "Delivery orders must be paid by UPI or cash on delivery. Orders are confirmed by the restaurant."
+        : "Checkout opens a UPI payment page. Payment is not confirmed until the restaurant verifies it.";
+      sendOrder.disabled = itemCount === 0;
+      cartItems.innerHTML = entries.length ? entries.map(([key, item]) =>
+        `<article class="cart-line">
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.category} · ${item.optionLabel ? `${item.optionLabel} · ` : ""}${currency.format(item.price)} each</p>
+            <div class="quantity-control" aria-label="Quantity for ${item.name}">
+              <button type="button" data-cart-action="decrease" data-cart-key="${key}" aria-label="Decrease ${item.name} quantity">−</button>
+              <span>${item.quantity}</span>
+              <button type="button" data-cart-action="increase" data-cart-key="${key}" aria-label="Increase ${item.name} quantity">+</button>
+            </div>
+          </div>
+          <div class="cart-line-total">
+            <strong>${currency.format(item.price * item.quantity)}</strong>
+            <button type="button" class="cart-remove" data-cart-action="remove" data-cart-key="${key}">Remove</button>
+          </div>
+        </article>`
+      ).join("") : `<p class="cart-empty">Your cart is empty. Browse the menu and add a dish to get started.</p>`;
+    }
+
+    function addToCart(productIndex, optionIndex) {
+      const product = menuProducts[productIndex];
+      const option = product.options[optionIndex];
+      const key = `${productIndex}:${optionIndex}`;
+      const item = cart.get(key) || {
+        name: product.name,
+        category: product.category,
+        optionLabel: option.label,
+        price: option.price,
+        quantity: 0
+      };
+      item.quantity += 1;
+      cart.set(key, item);
+      renderCart();
+    }
+
+    function updatePreviewPrice() {
+      const product = menuProducts[activePreviewIndex];
+      const option = product.options[Number(previewOption.value) || 0];
+      previewPrice.textContent = currency.format(option.price);
+    }
+
+    function openDishPreview(productIndex) {
+      const product = menuProducts[productIndex];
+      activePreviewIndex = productIndex;
+      previewImage.src = `https://images.unsplash.com/${menuImages[product.category][product.name]}?auto=format&fit=crop&w=1200&h=1200&q=85`;
+      previewImage.alt = `${product.name}, representative photo`;
+      previewCategory.textContent = product.category;
+      previewTitle.textContent = product.name;
+      previewOption.innerHTML = product.options.map((option, index) =>
+        `<option value="${index}">${option.label ? `${option.label} · ` : ""}${currency.format(option.price)}</option>`
+      ).join("");
+      previewOption.hidden = product.options.length === 1;
+      updatePreviewPrice();
+      dishPreview.showModal();
+    }
+
+    renderCategoryTabs();
+    renderMenu();
+    renderCart();
+
+    categoryTabs.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      renderCategoryTabs();
+      renderMenu();
+    });
+    menuSearch.addEventListener("input", renderMenu);
+    dishGrid.addEventListener("click", (event) => {
+      const tile = event.target.closest("[data-open-product]");
+      if (tile) openDishPreview(Number(tile.dataset.openProduct));
+    });
+    previewOption.addEventListener("change", updatePreviewPrice);
+    document.querySelector("#preview-close").addEventListener("click", () => dishPreview.close());
+    previewAdd.addEventListener("click", () => {
+      if (activePreviewIndex === null) return;
+      addToCart(activePreviewIndex, Number(previewOption.value) || 0);
+      dishPreview.close();
+    });
+
+    cartItems.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-cart-action]");
+      if (!button) return;
+      const item = cart.get(button.dataset.cartKey);
+      if (!item) return;
+      if (button.dataset.cartAction === "remove" || (button.dataset.cartAction === "decrease" && item.quantity === 1)) {
+        cart.delete(button.dataset.cartKey);
+      } else if (button.dataset.cartAction === "increase") {
+        item.quantity += 1;
+      } else if (button.dataset.cartAction === "decrease") {
+        item.quantity -= 1;
+      }
+      renderCart();
+    });
+    cartToggle.addEventListener("click", () => setCartOpen(true));
+    document.querySelectorAll('input[name="fulfillment"]').forEach((input) =>
+      input.addEventListener("change", renderCart)
+    );
+    document.querySelector("#cart-close").addEventListener("click", () => setCartOpen(false));
+    cartOverlay.addEventListener("click", () => setCartOpen(false));
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navigation.classList.toggle("open", !isOpen);
+    });
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("open");
+      }
+    });
+    googleSignInButton.addEventListener("click", async () => {
+      if (!customerAuth) {
+        accountMessage.textContent = "Google sign-in is not configured yet. Please contact the restaurant.";
+        return;
+      }
+      googleSignInButton.disabled = true;
+      accountMessage.textContent = "Opening Google sign-in…";
+      try {
+        await customerAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+      } catch (error) {
+        console.error("Google sign-in for food ordering failed.", error);
+        accountMessage.textContent = error.code === "auth/unauthorized-domain"
+          ? "This website domain must be authorized in Firebase Authentication."
+          : error.code === "auth/popup-blocked"
+            ? "Allow pop-ups for this site and try again."
+            : error.code === "auth/operation-not-allowed"
+              ? "Enable Google as a sign-in provider in Firebase Authentication."
+              : "Google sign-in did not finish. Please try again.";
+      } finally {
+        googleSignInButton.disabled = false;
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !cartDrawer.hidden) setCartOpen(false);
+    });
+    sendOrder.addEventListener("click", () => {
+      if (!cart.size) return;
+      if (!customerAuth || !isFirebaseConfigured()) {
+        checkoutNote.textContent = "Google sign-in must be configured before placing food orders online.";
+        return;
+      }
+      if (!currentCustomer) {
+        checkoutNote.textContent = "Sign in with Google above before continuing to payment.";
+        googleSignInButton.focus();
+        return;
+      }
+      if (!currentCustomer.email) {
+        checkoutNote.textContent = "Your Google account must have an email address to place this order.";
+        return;
+      }
+      if (!orderName.value.trim()) {
+        orderName.setCustomValidity("Please enter your name for the order.");
+        orderName.reportValidity();
+        orderName.addEventListener("input", () => orderName.setCustomValidity(""), { once: true });
+        return;
+      }
+      const fulfillment = isDeliverySelected() ? "delivery" : "dine-in";
+      if (fulfillment === "delivery") {
+        if (!deliveryPhone.checkValidity()) {
+          deliveryPhone.reportValidity();
+          return;
+        }
+        if (!deliveryAddress.value.trim()) {
+          deliveryAddress.setCustomValidity("Please enter the delivery address.");
+          deliveryAddress.reportValidity();
+          deliveryAddress.addEventListener("input", () => deliveryAddress.setCustomValidity(""), { once: true });
+          return;
+        }
+        if (deliveryPin.value !== deliveryPostalCode) {
+          checkoutNote.textContent = `Delivery is currently available only in PIN ${deliveryPostalCode}.`;
+          return;
+        }
+      }
+      const items = Array.from(cart.values()).map((item) => ({
+        name: item.name,
+        category: item.category,
+        optionLabel: item.optionLabel,
+        price: item.price,
+        quantity: item.quantity
+      }));
+      const orderDeliveryFee = fulfillment === "delivery" ? deliveryFee : 0;
+      const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0) + orderDeliveryFee;
+      const order = {
+        id: `AMR-${Date.now().toString(36).toUpperCase()}`,
+        customerUid: currentCustomer.uid,
+        customerEmail: currentCustomer.email,
+        name: orderName.value.trim(),
+        fulfillment,
+        table: fulfillment === "dine-in" ? tableNumber.value.trim() : "",
+        phone: fulfillment === "delivery" ? deliveryPhone.value.trim() : "",
+        address: fulfillment === "delivery" ? deliveryAddress.value.trim() : "",
+        pin: fulfillment === "delivery" ? deliveryPin.value : "",
+        deliveryFee: orderDeliveryFee,
+        items,
+        total
+      };
+      try {
+        sessionStorage.setItem("amruthamPendingOrder", JSON.stringify(order));
+        window.location.href = "payment.html";
+      } catch (error) {
+        console.error("Could not save the order for checkout.", error);
+        checkoutNote.textContent = "Your order could not be saved for checkout. Please try again or contact the restaurant.";
+      }
+    });
+  </script>
+</body>
+</html>

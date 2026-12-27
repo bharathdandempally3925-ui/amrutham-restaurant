@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171511">
+  <meta name="description" content="Visit Amrutham Restaurant & Luxury Rooms for Indian dining and comfortable rooms on NH 65 in Akkinepallivari Lingotam, Telangana.">
+  <title>Amrutham Restaurant &amp; Luxury Rooms | Akkinepallivari Lingotam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="3d-site.css">
+  <script src="3d-site.js" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f7f1e7;
+      --muted: #b7ad9d;
+      --paper: #171511;
+      --panel: #211e18;
+      --gold: #d7ad69;
+      --line: rgba(247, 241, 231, .14);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .serif { font-family: var(--serif); font-weight: 500; }
+    .topline { border-bottom: 1px solid var(--line); color: var(--muted); font-size: .75rem; letter-spacing: .08em; }
+    .topline .wrap { display: flex; justify-content: space-between; gap: 20px; padding: 11px 0; }
+    .topline strong { color: var(--gold); font-weight: 600; }
+    header { position: absolute; z-index: 5; top: 39px; left: 0; width: 100%; }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.2); }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-family: var(--serif); font-size: 1.2rem; }
+    .brand-name { font-family: var(--serif); font-size: 1.08rem; line-height: 1.15; }
+    .brand-name small { display: block; margin-top: 5px; color: var(--muted); font: 500 .59rem var(--sans); letter-spacing: .16em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 35px; color: #eee8df; font-size: .78rem; }
+    .nav-links a:not(.nav-cta):hover { color: var(--gold); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; background: var(--gold); color: #1c1811; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; transition: background .2s, transform .2s; }
+    .nav-cta:hover, .button:hover { background: #e7c58c; transform: translateY(-2px); }
+    .menu-toggle { display: none; padding: 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
+
+    .hero { min-height: 750px; height: 100svh; max-height: 940px; display: flex; align-items: center; position: relative; isolation: isolate; background: #28221a url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2200&q=85") center 52% / cover no-repeat; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(16,14,11,.88) 0%, rgba(16,14,11,.66) 43%, rgba(16,14,11,.2) 100%), linear-gradient(0deg, rgba(16,14,11,.56), transparent 38%); }
+    .hero-content { max-width: 720px; padding-top: 105px; }
+    .hero h1 { margin: 24px 0 20px; font: 500 clamp(3.2rem, 7vw, 6.4rem)/1.02 var(--serif); letter-spacing: -.035em; }
+    .hero h1 em { color: var(--gold); font-weight: 500; }
+    .hero-copy { max-width: 475px; margin: 0; color: #ded6ca; font-size: 1rem; line-height: 1.85; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; margin-top: 35px; }
+    .text-link { padding: 10px 0; color: var(--ink); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .text-link span { margin-left: 9px; color: var(--gold); }
+    .hero-note { position: absolute; right: max(24px, calc((100% - 1180px) / 2)); bottom: 42px; display: flex; align-items: center; gap: 12px; color: #e6dfd5; font-size: .75rem; }
+    .hero-note::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+
+    .intro { padding: 106px 0 112px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 11%; }
+    .intro h2, .section-heading h2, .stay-copy h2 { margin: 16px 0 22px; font: 500 clamp(2.4rem, 4vw, 4.1rem)/1.12 var(--serif); letter-spacing: -.025em; }
+    .intro p, .stay-copy p { color: var(--muted); line-height: 1.9; font-size: .94rem; }
+    .intro-aside { padding: 8px 0 8px 36px; border-left: 1px solid var(--gold); }
+    .intro-aside .rating { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+    .stars { color: var(--gold); letter-spacing: .15em; }
+    .rating strong { font: 500 1.45rem var(--serif); }
+    .ratin g small { color: var(--muted); font-size: .75rem; }
+
+
+    .experience { padding: 96px 0 110px; background: #1d1a15; }
+    .section-heading { max-width: 640px; margin-bottom: 46px; }
+    .section-heading h2 { margin-bottom: 14px; }
+    .section-heading p { max-width: 520px; color: var(--muted); line-height: 1.8; }
+    .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .experience-grid { perspective: 1200px; }
+    .experience-card { min-height: 430px; position: relative; display: flex; align-items: flex-end; overflow: hidden; background-size: cover; background-position: center; transform-style: preserve-3d; transition: transform .18s ease-out, box-shadow .3s ease; box-shadow: 0 20px 45px rgba(0,0,0,.12); }
+    .experience-card:hover { box-shadow: 0 32px 65px rgba(0,0,0,.34); }
+    .experience-card .card-content { transform: translateZ(42px); }
+    .experience-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,11,9,.92), rgba(12,11,9,.03) 78%); transition: opacity .3s; }
+    .experience-card:hover::before { opacity: .8; }
+    .dining-card { background-image: url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=80"); }
+    .rooms-card { background-image: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1100&q=80"); }
+    .card-content { z-index: 1; padding: 34px; }
+    .card-content h3 { margin: 0 0 10px; font: 500 2rem var(--serif); }
+    .card-content p { max-width: 390px; margin: 0; color: #d1c8bb; font-size: .86rem; line-height: 1.75; }
+    .card-content a { display: inline-block; margin-top: 20px; color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .card-content a span { padding-left: 8px; }
+
+    .rooms-section { padding: 100px 0 110px; }
+    .room-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .room-card { min-height: 235px; display: flex; flex-direction: column; justify-content: space-between; padding: 25px; border: 1px solid var(--line); background: linear-gradient(145deg, #29241c, #1d1a15 70%); }
+    .room-card:nth-child(2) { background: linear-gradient(145deg, #30291f, #1d1a15 70%); }
+    .room-card:nth-child(3) { background: linear-gradient(145deg, #28271f, #1d1a15 70%); }
+    .room-grid { perspective: 1000px; }
+    .room-card { position: relative; overflow: hidden; transform-style: preserve-3d; transition: transform .18s ease-out, border-color .25s ease, box-shadow .25s ease; }
+    .room-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, transparent 20%, rgba(231,197,140,.08) 50%, transparent 80%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+    .room-card:hover { border-color: rgba(215,173,105,.5); box-shadow: 0 24px 45px rgba(0,0,0,.28); }
+    .room-card:hover::after { transform: translateX(120%); }
+    .room-card > * { position: relative; z-index: 1; transform: translateZ(18px); }
+    .room-number { color: var(--gold); font: 500 2rem var(--serif); }
+    .room-card h3 { margin: 18px 0 7px; font: 500 1.45rem var(--serif); }
+    .room-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .room-price { color: var(--ink) !important; }
+    .room-card button { align-self: flex-start; margin-top: 22px; padding: 0; border: 0; background: transparent; color: var(--gold); cursor: pointer; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .room-card button:hover { color: #f0d7ad; }
+    .booking { margin-top: 54px; padding: 34px; border: 1px solid var(--line); background: var(--panel); }
+    .booking-intro { margin-bottom: 26px; }
+    .booking-intro h3 { margin: 10px 0; font: 500 1.8rem var(--serif); }
+    .booking-intro p, .booking-note { max-width: 730px; color: var(--muted); font-size: .84rem; line-height: 1.75; }
+    .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .booking-form label { display: grid; gap: 8px; color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .booking-form input, .booking-form select { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 0; background: #171511; color: var(--ink); font: 400 .9rem var(--sans); color-scheme: dark; }
+    .booking-form input:focus, .booking-form select:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .booking-form .button { justify-self: start; border: 0; cursor: pointer; }
+    .booking-form .button:disabled { cursor: wait; opacity: .65; }
+    .booking-note { margin: 18px 0 0; }
+    .booking-result { margin-top: 22px; padding: 20px; border: 1px solid var(--gold); background: #171511; }
+    .booking-result[hidden] { display: none; }
+    .booking-result h4 { margin: 0 0 8px; font: 500 1.25rem var(--serif); }
+    .booking-result p { color: var(--muted); font-size: .84rem; line-height: 1.7; }
+    .booking-status { min-height: 1.4em; color: var(--gold) !important; }
+
+    .visit { padding: 105px 0; }
+    .visit-grid { display: grid; grid-template-columns: 1fr .85fr; gap: 12%; }
+    .visit h2 { margin: 14px 0 30px; font: 500 clamp(2.7rem, 5vw, 4.8rem)/1.05 var(--serif); }
+    .details { border-top: 1px solid var(--line); }
+    .detail-row { display: grid; grid-template-columns: 125px 1fr; gap: 15px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .detail-row dt { color: var(--gold); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .detail-row dd { margin: 0; color: #e8e1d7; font-size: .87rem; line-height: 1.7; }
+    .map-card { min-height: 330px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding: 28px; background: linear-gradient(0deg, rgba(16,14,11,.9), rgba(16,14,11,.05)), url("https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=80") center / cover; }
+    .map-card .eyebrow { margin-bottom: 10px; }
+    .map-card p { margin: 0 0 20px; font: 500 1.35rem/1.35 var(--serif); }
+    .map-card .button { align-self: flex-start; }
+
+    .review { padding: 76px 24px; background: #242018; text-align: center; }
+    .review blockquote { max-width: 710px; margin: 21px auto 16px; font: 500 clamp(1.7rem, 3.5vw, 2.8rem)/1.35 var(--serif); }
+    .review p { margin: 0; color: var(--muted); font-size: .78rem; }
+    .review .stars { margin-top: 18px; font-size: .9rem; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .75s ease, transform .75s cubic-bezier(.2,.75,.25,1); }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    footer { padding: 30px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .73rem; }
+    .footer-row strong { color: var(--ink); font-family: var(--serif); font-size: .95rem; font-weight: 500; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a:hover { color: var(--gold); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topline .wrap { justify-content: center; text-align: center; }
+      .topline .topline-location { display: none; }
+      header { top: 39px; }
+      .nav { min-height: 72px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .menu-toggle { display: block; cursor: pointer; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 22px 24px; background: #1c1914; border: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 20px; }
+      .nav-links.open { display: flex; }
+      .nav-cta { align-self: flex-start; }
+      .hero { min-height: 690px; height: 92svh; background-position: 58% center; }
+      .hero::before { background: linear-gradient(90deg, rgba(16,14,11,.83), rgba(16,14,11,.35)), linear-gradient(0deg, rgba(16,14,11,.56), transparent 45%); }
+      .hero-content { padding-top: 90px; }
+      .hero h1 { font-size: clamp(3.2rem, 15vw, 5.4rem); }
+      .hero-copy { font-size: .9rem; }
+      .hero-note { bottom: 24px; }
+      .intro, .visit { padding: 76px 0; }
+      .intro-grid, .visit-grid { grid-template-columns: 1fr; gap: 35px; }
+      .intro-aside { margin-left: 3px; }
+      .experience { padding: 75px 0; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .experience-card { min-height: 360px; }
+      .card-content { padding: 26px; }
+      .rooms-section { padding: 75px 0; }
+      .room-grid { grid-template-columns: 1fr; }
+      .room-card { min-height: 205px; }
+      .booking { padding: 24px 18px; }
+      .booking-form { grid-template-columns: 1fr; }
+      .detail-row { grid-template-columns: 105px 1fr; }
+      .map-card { min-height: 290px; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#home">Skip to content</a>
+  <div class="topline">
+    <div class="wrap">
+      <span><strong>Indian dining &amp; luxury rooms</strong> · On NH 65</span>
+      <span class="topline-location">NH 65 · Akkinepallivari Lingotam, Telangana</span>
+    </div>
+  </div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Amrutham home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span class="brand-name">Amrutham<small>Restaurant &amp; Luxury Rooms</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+      <nav class="nav-links" id="navigation" aria-label="Main navigation">
+        <a href="#about">Our place</a>
+        <a href="menu.html">Menu</a>
+        <a href="delivery.html">Food delivery</a>
+        <a href="#experience">Dining &amp; stay</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#visit">Contact us</a>
+        <a id="customer-account-nav" href="login.html">Sign in</a>
+        <a class="nav-cta" href="tel:+919010067990">Call now <span aria-hidden="true">☎</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-content">
+          <span class="eyebrow">A welcoming stop on NH 65</span>
+          <h1 class="serif">Good food.<br><em>Restful stays.</em></h1>
+          <p class="hero-copy">Take a seat or order food delivery in PIN 508254. Discover Indian dining and luxury rooms at Amrutham in Akkinepallivari Lingotam.</p>
+          <div class="hero-actions">
+            <a class="button" href="delivery.html">Order delivery <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="menu.html">Dine-in menu <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="tel:+919010067990">Call now · +91 90100 67990 <span aria-hidden="true">☎</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-note">Indian restaurant · Dine-in · Delivery in PIN 508254</div>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="wrap intro-grid">
+        <div>
+          <span class="eyebrow">Welcome to Amrutham</span>
+          <h2>Make a little time for <em>something good.</em></h2>
+        </div>
+        <div class="intro-aside">
+          <div class="rating">
+            <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+            <strong>5.0</strong>
+            <small>from 2 Google reviews</small>
+          </div>
+          <p>A place for Indian food, dine-in or delivery within PIN 508254, and a relaxing stay. Find us on NH 65 in Akkinepallivari Lingotam, Telangana.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">The Amrutham experience</span>
+          <h2>Come for a meal.<br>Stay a little longer.</h2>
+          <p>Whether you're stopping by to dine or looking for a place to unwind, Amrutham brings restaurant and rooms together in one convenient location.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card dining-card">
+            <div class="card-content">
+              <span class="eyebrow">At the table</span>
+              <h3>Indian dining</h3>
+              <p>Dine in or order delivery within PIN 508254 for a ₹20 fee. Browse the menu and choose UPI or cash on delivery for delivery orders.</p>
+              <a href="delivery.html">Order delivery <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="experience-card rooms-card">
+            <div class="card-content">
+              <span class="eyebrow">A place to pause</span>
+              <h3>Luxury rooms</h3>
+              <p>Choose from three rooms, each listed at ₹1,500 per 24 hours. Pay online for automatic confirmation.</p>
+              <a href="#rooms">View rooms &amp; book a stay <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms-section" id="rooms">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Stay at Amrutham</span>
+          <h2>Three rooms.<br>Book and confirm online.</h2>
+          <p>Choose a room and dates, then pay securely online. Successful payment automatically confirms your booking, subject to live room availability.</p>
+        </div>
+        <div class="room-grid" aria-label="Three rooms available to book online">
+          <article class="room-card">
+            <div>
+              <span class="room-number">01</span>
+              <h3>Room 1</h3>
+              <p class="room-price">₹1,500 <span>/ 24 hours</span></p>
+            </div>
+            <button type="button" data-room="room-1">Book this room <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="room-card">
+            <div>
+              <span class="room-number">02</span>
+              <h3>Room 2</h3>
+              <p class="room-price">₹1,500 <span>/ 24 hours</span></p>
+            </div>
+            <button type="button" data-room="room-2">Book this room <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="room-card">
+            <div>
+              <span class="room-number">03</span>
+              <h3>Room 3</h3>
+              <p class="room-price">₹1,500 <span>/ 24 hours</span></p>
+            </div>
+            <button type="button" data-room="room-3">Book this room <span aria-hidden="true">↗</span></button>
+          </article>
+        </div>
+        <div class="booking" id="booking">
+          <div class="booking-intro">
+            <span class="eyebrow">Instant online booking</span>
+            <h3>Tell us when you'd like to stay.</h3>
+            <p>Check-in and check-out are at 12:00 PM IST. A room is held for up to 12 minutes while you pay; successful verified payment confirms it automatically.</p>
+          </div>
+          <form class="booking-form" id="booking-form">
+            <label for="guest-name">Your name
+              <input id="guest-name" name="guestName" autocomplete="name" required>
+            </label>
+            <label for="guest-phone">Phone number
+              <input id="guest-phone" name="guestPhone" type="tel" autocomplete="tel" required>
+            </label>
+            <label for="room-choice">Room
+              <select id="room-choice" name="room" required>
+                <option value="room-1">Room 1 · ₹1,500 / 24 hours</option>
+                <option value="room-2">Room 2 · ₹1,500 / 24 hours</option>
+                <option value="room-3">Room 3 · ₹1,500 / 24 hours</option>
+              </select>
+            </label>
+            <label for="check-in">Check-in
+              <input id="check-in" name="checkIn" type="date" required>
+            </label>
+            <label for="check-out">Check-out
+              <input id="check-out" name="checkOut" type="date" required>
+            </label>
+            <label for="guest-count">Guests
+              <select id="guest-count" name="guests" required>
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+              </select>
+            </label>
+            <button class="button" id="book-room-button" type="submit">Continue to secure payment <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="booking-note">₹1,500 per 24-hour period. Your total is calculated from the selected dates and shown before payment.</p>
+          <p class="booking-note" id="customer-account-note">
+            <span id="customer-account-message">Sign in with Google to book a room and view your reservations.</span>
+            <a id="customer-account-link" href="login.html">Customer sign in ↗</a>
+          </p>
+          <div class="booking-result" id="booking-result" role="status" aria-live="polite" hidden>
+            <h4 id="booking-result-title">Booking status</h4>
+            <p id="booking-result-message"></p>
+            <p class="booking-status" id="booking-status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap visit-grid">
+        <div>
+          <span class="eyebrow">Come find us</span>
+          <h2>Contact us.<br>We’re easy to find.</h2>
+          <dl class="details">
+            <div class="detail-row">
+              <dt>Address</dt>
+              <dd>9, NH 65, Akkinepallivari Lingotam, Telangana 508254</dd>
+            </div>
+            <div class="detail-row">
+              <dt>What to expect</dt>
+              <dd>Indian restaurant · Dine-in · Delivery in PIN 508254 · Luxury rooms</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Call us</dt>
+              <dd><a href="tel:+919010067990">+91 90100 67990</a></dd>
+            </div>
+            <div class="detail-row">
+              <dt>WhatsApp</dt>
+              <dd><a href="https://wa.me/919010067990?text=Hello%20Amrutham" target="_blank" rel="noopener noreferrer">Message Amrutham ↗</a></dd>
+            </div>
+            <div class="detail-row">
+              <dt>Hours</dt>
+              <dd>Listed closing time: 11:30 PM</dd>
+            </div>
+            <div class="detail-row">
+              <dt>Plus code</dt>
+              <dd>6627+3F Akkinepallivari Lingotam</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="map-card">
+          <span class="eyebrow">Akkinepallivari Lingotam · Telangana</span>
+          <p>On NH 65.<br>Easy to find, easy to stop.</p>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Amrutham+Restaurant+%26+Luxury+Rooms%2C+9+NH+65%2C+Akkinepallivari+Lingotam%2C+Telangana+508254" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="review" aria-label="Guest rating">
+      <span class="eyebrow">A little love from Google</span>
+      <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>Make your next stop a good one.</blockquote>
+      <p>Google rating · 2 reviews</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <strong>Amrutham Restaurant &amp; Luxury Rooms</strong>
+      <span>9, NH 65 · Akkinepallivari Lingotam, Telangana 508254</span>
+      <div class="footer-links">
+        <a href="#home">Back to top ↑</a>
+        <a href="delivery.html">Order delivery</a>
+        <a href="tel:+919010067990">Call now</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Amrutham+Restaurant+%26+Luxury+Rooms%2C+9+NH+65%2C+Akkinepallivari+Lingotam%2C+Telangana+508254" target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-check-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-functions-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#navigation");
+    const bookingForm = document.querySelector("#booking-form");
+    const checkInInput = document.querySelector("#check-in");
+    const checkOutInput = document.querySelector("#check-out");
+    const bookingResult = document.querySelector("#booking-result");
+    const bookingStatus = document.querySelector("#booking-status");
+    const bookingResultTitle = document.querySelector("#booking-result-title");
+    const bookingResultMessage = document.querySelector("#booking-result-message");
+    const bookRoomButton = document.querySelector("#book-room-button");
+    const roomChoice = document.querySelector("#room-choice");
+    const accountNav = document.querySelector("#customer-account-nav");
+    const accountMessage = document.querySelector("#customer-account-message");
+    const accountLink = document.querySelector("#customer-account-link");
+    let bookingAppCheckInitialized = false;
+    let customerAuth = null;
+    let currentCustomer = null;
+
+    function getIndiaToday() {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+      return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    function isFirebaseConfigured() {
+      const config = window.amruthamFirebaseConfig;
+      return !!config
+        && ["apiKey", "authDomain", "projectId", "appId"].every((key) =>
+          typeof config[key] === "string" && config[key] && !config[key].startsWith("YOUR_")
+        );
+    }
+
+    function getFirebaseApp() {
+      const config = window.amruthamFirebaseConfig;
+      if (!window.firebase || !firebase.apps || !isFirebaseConfigured()) {
+        throw new Error("Online room booking is not configured yet. Please contact Amrutham directly.");
+      }
+      if (!firebase.apps.length) {
+        firebase.initializeApp({
+          apiKey: config.apiKey,
+          authDomain: config.authDomain,
+          projectId: config.projectId,
+          appId: config.appId,
+          storageBucket: config.storageBucket,
+          messagingSenderId: config.messagingSenderId,
+          measurementId: config.measurementId
+        });
+      }
+      return firebase.app();
+    }
+
+    function initializeBookingAppCheck() {
+      const config = window.amruthamFirebaseConfig;
+      if (!config.appCheckSiteKey || config.appCheckSiteKey.startsWith("YOUR_")) {
+        throw new Error("Room booking is not ready yet. Add the Firebase App Check site key to firebase-config.js.");
+      }
+      if (!firebase.appCheck || typeof firebase.appCheck.ReCaptchaV3Provider !== "function") {
+        throw new Error("Secure booking could not start. Refresh the page and try again.");
+      }
+      if (!bookingAppCheckInitialized) {
+        firebase.appCheck().activate(
+          new firebase.appCheck.ReCaptchaV3Provider(config.appCheckSiteKey),
+          true
+        );
+        bookingAppCheckInitialized = true;
+      }
+    }
+
+    function getBookingFunctions() {
+      const app = getFirebaseApp();
+      if (!firebase.functions || !firebase.auth) {
+        throw new Error("Secure booking could not start. Refresh the page and try again.");
+      }
+      initializeBookingAppCheck();
+      return app.functions("asia-south1");
+    }
+
+    function updateCustomerAccount(user) {
+      currentCustomer = user;
+      if (user) {
+        const customerName = user.displayName || user.email || "customer";
+        accountMessage.textContent = `Signed in as ${customerName}.`;
+        accountLink.textContent = "View my bookings ↗";
+        accountNav.textContent = "My bookings";
+        if (!document.querySelector("#guest-name").value && user.displayName) {
+          document.querySelector("#guest-name").value = user.displayName;
+        }
+      } else {
+        accountMessage.textContent = "Sign in with Google to book a room and view your reservations.";
+        accountLink.textContent = "Customer sign in ↗";
+        accountNav.textContent = "Sign in";
+      }
+    }
+
+    function showBookingStatus(title, message, status = "") {
+      bookingResultTitle.textContent = title;
+      bookingResultMessage.textContent = message;
+      bookingStatus.textContent = status;
+      bookingResult.hidden = false;
+    }
+
+    const todayInIndia = getIndiaToday();
+    checkInInput.min = todayInIndia;
+    checkOutInput.min = todayInIndia;
+
+    if (window.firebase && firebase.auth && isFirebaseConfigured()) {
+      try {
+        customerAuth = getFirebaseApp().auth();
+        customerAuth.onAuthStateChanged(updateCustomerAccount, (error) => {
+          console.error("Could not read the customer's sign-in state.", error);
+          accountMessage.textContent = "Could not check your sign-in status. Refresh the page and try again.";
+        });
+      } catch (error) {
+        console.error("Could not initialize customer sign-in.", error);
+        accountMessage.textContent = "Customer sign-in could not be initialized. Refresh the page and try again.";
+      }
+    } else {
+      accountMessage.textContent = "Customer sign-in will be available after Firebase is configured.";
+    }
+
+    checkInInput.addEventListener("change", () => {
+      checkOutInput.setCustomValidity("");
+      checkOutInput.min = checkInInput.value || todayInIndia;
+      if (checkOutInput.value && checkOutInput.value <= checkInInput.value) {
+        checkOutInput.value = "";
+      }
+    });
+    checkOutInput.addEventListener("change", () => {
+      checkOutInput.setCustomValidity("");
+    });
+
+    document.querySelectorAll("[data-room]").forEach((button) => {
+      button.addEventListener("click", () => {
+        roomChoice.value = button.dataset.room;
+        document.querySelector("#booking").scrollIntoView({ behavior: "smooth" });
+        roomChoice.focus({ preventScroll: true });
+      });
+    });
+
+    bookingForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+      if (checkOutInput.value <= checkInInput.value) {
+        checkOutInput.setCustomValidity("Check-out must be after check-in.");
+        checkOutInput.reportValidity();
+        return;
+      }
+      checkOutInput.setCustomValidity("");
+
+      if (!isFirebaseConfigured() || !customerAuth) {
+        showBookingStatus("Online booking is not configured", "Customer sign-in and Firebase booking setup must be completed before rooms can be booked online.");
+        return;
+      }
+      if (!currentCustomer) {
+        showBookingStatus("Sign in to book a room", "Use your Google account to continue. Your room reservations will be saved to your account.");
+        return;
+      }
+
+      if (typeof window.Razorpay !== "function") {
+        showBookingStatus("Payment unavailable", "Secure checkout did not load. Check your connection and try again.");
+        return;
+      }
+
+      bookRoomButton.disabled = true;
+      showBookingStatus("Checking availability…", "Please wait while we securely check the selected dates.");
+      try {
+        const formData = new FormData(bookingForm);
+        const functions = getBookingFunctions();
+        const createBooking = functions.httpsCallable("createRoomBooking");
+        const { data: booking } = await createBooking({
+          guestName: formData.get("guestName"),
+          guestPhone: formData.get("guestPhone"),
+          roomId: formData.get("room"),
+          checkIn: formData.get("checkIn"),
+          checkOut: formData.get("checkOut"),
+          guests: formData.get("guests")
+        });
+        const expiresAt = new Date(booking.holdExpiresAt);
+        const paymentAmount = new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0
+        }).format(booking.amountPaise / 100);
+        let checkoutCompleted = false;
+        const checkout = new Razorpay({
+          key: booking.keyId,
+          amount: booking.amountPaise,
+          currency: booking.currency,
+          name: "Amrutham Restaurant & Luxury Rooms",
+          description: `${booking.roomName} · ${booking.nights} 24-hour period${booking.nights === 1 ? "" : "s"}`,
+          order_id: booking.razorpayOrderId,
+          prefill: {
+            name: formData.get("guestName"),
+            contact: formData.get("guestPhone")
+          },
+          notes: { bookingId: booking.bookingId },
+          theme: { color: "#d7ad69" },
+          modal: {
+            ondismiss: () => {
+              if (!checkoutCompleted) {
+                bookRoomButton.disabled = false;
+                showBookingStatus(
+                  "Payment not completed",
+                  `Your room is temporarily held until ${expiresAt.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" })} IST. You can try again after the hold expires.`
+                );
+              }
+            }
+          },
+          handler: async (paymentResponse) => {
+            checkoutCompleted = true;
+            showBookingStatus("Verifying payment…", "Your room will be confirmed as soon as the payment is verified.");
+            try {
+              const verifyPayment = functions.httpsCallable("verifyRoomPayment");
+              const { data: result } = await verifyPayment({
+                bookingId: booking.bookingId,
+                ...paymentResponse
+              });
+              if (result.status === "confirmed") {
+                showBookingStatus(
+                  "Room booking confirmed",
+                  `${booking.roomName} is confirmed for ${booking.checkIn} to ${booking.checkOut} (12:00 PM IST check-in and check-out).`,
+                  `Paid ${paymentAmount}. Booking ID: ${result.bookingId}`
+                );
+              } else if (result.status === "additional_payment_requires_refund") {
+                showBookingStatus(
+                  "Room booking confirmed",
+                  `${booking.roomName} is confirmed for ${booking.checkIn} to ${booking.checkOut} (12:00 PM IST check-in and check-out).`,
+                  `A duplicate payment was captured and needs a refund. Booking ID: ${result.bookingId}`
+                );
+              } else {
+                showBookingStatus(
+                  "Payment received — booking needs attention",
+                  "The payment was captured, but the room could not be confirmed automatically. Please contact Amrutham to resolve the payment.",
+                  `Booking ID: ${booking.bookingId}`
+                );
+              }
+            } catch (error) {
+              showBookingStatus(
+                "Payment verification pending",
+                "Do not pay again. The payment is being checked securely; refresh this page in a few moments or contact Amrutham if confirmation does not appear.",
+                error.message || "Payment verification could not be completed."
+              );
+            } finally {
+              bookRoomButton.disabled = false;
+            }
+          }
+        });
+        checkout.on("payment.failed", () => {
+          checkoutCompleted = true;
+          bookRoomButton.disabled = false;
+          showBookingStatus(
+            "Payment not completed",
+            `No booking was confirmed. Your temporary room hold expires at ${expiresAt.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit" })} IST.`
+          );
+        });
+        showBookingStatus("Room available", `${booking.roomName} is available. Complete secure payment of ${paymentAmount} to confirm it.`);
+        checkout.open();
+      } catch (error) {
+        bookRoomButton.disabled = false;
+        showBookingStatus(
+          "Could not start booking",
+          error.message || "We couldn't check or reserve this room. Please try again."
+        );
+      }
+    });
+
+    const canUseMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches
+      && window.matchMedia("(pointer: fine)").matches;
+
+    if (canUseMotion) {
+      const hero = document.querySelector(".hero");
+
+      document.querySelectorAll(".experience-card, .room-card").forEach((card) => {
+        card.addEventListener("pointermove", (event) => {
+          const bounds = card.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+          card.style.transform = `rotateY(${x * 5}deg) rotateX(${y * -5}deg) translateZ(8px)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      });
+    }
+
+    const revealTargets = document.querySelectorAll(
+      ".intro-grid, .section-heading, .experience-card, .room-card, .booking, .visit-grid, .review"
+    );
+    revealTargets.forEach((element) => element.classList.add("reveal"));
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealTargets.forEach((element) => element.classList.add("is-visible"));
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navigation.classList.toggle("open", !isOpen);
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navigation.classList.remove("open");
+      }
+    });
+  </script>
+</body>
+</html>
